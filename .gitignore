@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Build output (the .exe is published on GitHub Releases)
+build/
+dist/
+*.spec
+app/data/netprobe.ico
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

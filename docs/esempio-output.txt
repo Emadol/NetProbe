@@ -1,0 +1,34 @@
+Starting NetProbe 1.0 ( TCP connect scan ) at 2026-11-28 18:21 CET
+NetProbe scan report for diskstation.local (192.168.1.50)
+Host is up (0.0006s latency).
+Source address: 192.168.1.20
+Not shown: 812 closed tcp ports (conn-refused), 64713 filtered tcp ports (no-response)
+
+PORT     STATE SERVICE            VERSION
+22/tcp   open  ssh                OpenSSH 8.2
+|_banner: SSH-2.0-OpenSSH_8.2
+80/tcp   open  http               nginx
+|_http-title: Synology DiskStation
+139/tcp  open  netbios-ssn
+443/tcp  open  https              nginx
+| http-title: Synology DiskStation
+|_ssl-cert: Subject: CN=synology.local / Issuer: CN=Synology Inc. CA
+445/tcp  open  microsoft-ds
+548/tcp  open  afpovertcp
+873/tcp  open  rsync              rsync 31
+|_banner: @RSYNCD: 31.0
+5000/tcp open  upnp-http          Synology DSM
+|_http-title: Synology DiskStation - DS920+
+5001/tcp open  synology-dsm-https Synology DSM
+| http-title: Synology DiskStation - DS920+
+|_ssl-cert: Subject: CN=diskstation.local / Issuer: CN=Synology Inc. CA
+6690/tcp open  unknown
+
+MAC Address: 00:11:32:AB:CD:EF (Synology)
+Device type: NAS / Archiviazione di rete (nas)
+OS guess: Synology DSM (Linux) (confidenza 91%)
+Alternative: Server / PC Linux (11%), Computer Apple (Mac) (10%), PC Windows (7%)
+Network Distance / TTL: 64 (Linux/Unix/macOS/Android)
+
+NetProbe done: 1 IP address (1 host up) scanned in 18.40 seconds
+

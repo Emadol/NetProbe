@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.0
+pyinstaller>=6.0
+pymupdf>=1.24  # only for tools/demo_screenshots.py (PDF preview)

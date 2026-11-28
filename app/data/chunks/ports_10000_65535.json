@@ -1,0 +1,2320 @@
+[
+ {
+  "port": 10000,
+  "protocol": "tcp/udp",
+  "service": "webmin",
+  "name": "Webmin / NDMP",
+  "description": "Porta predefinita dell'interfaccia web di amministrazione Webmin, usata per gestire server Linux e Unix dal browser. Sulla stessa porta opera anche il protocollo NDMP per il backup di NAS e storage, e in alcuni ambienti HiveServer2 (Hadoop Hive).",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "Webmin",
+   "Virtualmin",
+   "NDMP",
+   "HiveServer2"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas"
+  ],
+  "notes": "Webmin esposto su Internet senza restrizioni e con versioni datate è vulnerabile: la versione 1.920 e precedenti contiene la vulnerabilità CVE-2019-15107, un'esecuzione di codice remota non autenticata tramite la funzione di reset password. Un'istanza compromessa offre controllo amministrativo completo del sistema.",
+  "recommendations": [
+   "Limitare l'accesso alla porta 10000 tramite firewall o VPN",
+   "Aggiornare Webmin all'ultima versione disponibile",
+   "Disabilitare la funzione di reset password se non necessaria"
+  ],
+  "references": []
+ },
+ {
+  "port": 10001,
+  "protocol": "udp",
+  "service": "ubiquiti-discovery",
+  "name": "Ubiquiti UniFi discovery",
+  "description": "Porta UDP usata dai dispositivi Ubiquiti UniFi per la scoperta automatica sulla rete locale durante la configurazione. Non è una porta di amministrazione, ma permette di rilevare la presenza e il modello degli apparati.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "UniFi Network Controller",
+   "Ubiquiti UniFi"
+  ],
+  "typical_devices": [
+   "router",
+   "switch"
+  ],
+  "notes": "Le risposte di discovery possono rivelare modello e versione del firmware, utili a un attaccante che sta facendo ricognizione sulla rete. Il rischio è basso se la rete di gestione è isolata.",
+  "recommendations": [
+   "Limitare il broadcast di discovery alla sola rete di gestione",
+   "Mantenere aggiornato il firmware degli apparati",
+   "Disabilitare la discovery sulle porte non necessarie"
+  ],
+  "references": []
+ },
+ {
+  "port": 10011,
+  "protocol": "tcp",
+  "service": "teamspeak-query",
+  "name": "TeamSpeak 3 ServerQuery",
+  "description": "Porta del servizio ServerQuery di TeamSpeak 3, usata per amministrare il server vocale tramite comandi testuali. Permette di gestire canali, utenti, permessi e impostazioni del server.",
+  "category": "messaging",
+  "risk": "high",
+  "common_software": [
+   "TeamSpeak 3 Server"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Un accesso a ServerQuery con credenziali deboli o predefinite consente il controllo completo del server; le istanze esposte vengono scansionate di continuo per attacchi di brute force.",
+  "recommendations": [
+   "Limitare la porta agli indirizzi IP amministrativi",
+   "Cambiare la password di amministratore predefinita",
+   "Usare ServerQuery solo tramite VPN"
+  ],
+  "references": []
+ },
+ {
+  "port": 10050,
+  "protocol": "tcp",
+  "service": "zabbix-agent",
+  "name": "Zabbix Agent",
+  "description": "Porta dell'agente Zabbix, che risponde alle richieste passive del server di monitoraggio e invia metriche su CPU, memoria, dischi e servizi. È installato su quasi tutti i server monitorati con Zabbix.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "Zabbix Agent",
+   "Zabbix Agent 2"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Se l'agente accetta connessioni da qualsiasi IP, un host esterno può leggere metriche e informazioni di sistema. Versioni datate hanno avuto vulnerabilità nella gestione delle chiavi di controllo.",
+  "recommendations": [
+   "Configurare il parametro Server con il solo IP del server Zabbix",
+   "Abilitare la cifratura TLS o PSK",
+   "Limitare la porta con firewall"
+  ],
+  "references": []
+ },
+ {
+  "port": 10051,
+  "protocol": "tcp",
+  "service": "zabbix-trapper",
+  "name": "Zabbix Server / Trapper",
+  "description": "Porta del server Zabbix (trapper) che riceve i dati inviati dagli agenti attivi e dai proxy di monitoraggio. È il punto centrale di raccolta delle metriche di un'infrastruttura monitorata.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "Zabbix Server",
+   "Zabbix Proxy"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il server Zabbix ha avuto diverse vulnerabilità nelle versioni meno recenti, incluse quelle dell'interfaccia web; il trapper accetta dati da qualsiasi fonte se non è configurato con TLS o PSK.",
+  "recommendations": [
+   "Aggiornare Zabbix alla versione supportata",
+   "Accettare dati solo dagli agenti e dai proxy autorizzati",
+   "Usare TLS o PSK per il trapper"
+  ],
+  "references": []
+ },
+ {
+  "port": 10080,
+  "protocol": "udp",
+  "service": "amanda",
+  "name": "AMANDA backup",
+  "description": "Porta predefinita di AMANDA (Advanced Maryland Automatic Network Disk Archiver), sistema di backup in rete per sistemi Unix e Linux. Viene usata per il dialogo tra il server di backup e i client.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "AMANDA"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "I servizi di backup in rete sono spesso poco monitorati; una configurazione con accesso aperto può permettere di leggere o alterare i dati di backup.",
+  "recommendations": [
+   "Limitare l'accesso ai soli host di backup autorizzati",
+   "Usare autenticazione basata su Kerberos o ACL",
+   "Controllare periodicamente i log dei backup"
+  ],
+  "references": []
+ },
+ {
+  "port": 10250,
+  "protocol": "tcp",
+  "service": "kubelet",
+  "name": "Kubernetes kubelet API",
+  "description": "Porta dell'API del kubelet, l'agente di Kubernetes che gira su ogni nodo e gestisce i pod, i log dei container e l'esecuzione dei comandi. È una delle superfici di attacco più sensibili di un cluster.",
+  "category": "other",
+  "risk": "high",
+  "common_software": [
+   "Kubernetes kubelet"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Con l'accesso anonimo abilitato, un attaccante può elencare i pod ed eseguire comandi nei container. Sono documentate campagne che sfruttano nodi Kubernetes con questa configurazione lasciata aperta.",
+  "recommendations": [
+   "Disabilitare l'accesso anonimo (anonymous-auth false)",
+   "Abilitare l'autorizzazione Webhook e la verifica dei certificati",
+   "Non esporre la porta su reti non fidate o Internet"
+  ],
+  "references": []
+ },
+ {
+  "port": 10255,
+  "protocol": "tcp",
+  "service": "kubelet-readonly",
+  "name": "Kubernetes kubelet read-only",
+  "description": "Porta di sola lettura del kubelet, che espone informazioni su pod, container e nodo senza autenticazione nelle versioni più datate. È deprecata nelle installazioni moderne.",
+  "category": "other",
+  "risk": "high",
+  "common_software": [
+   "Kubernetes kubelet"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Permette di enumerare pod, container e configurazione del nodo senza credenziali. Un'esposizione di questa porta facilita la ricognizione e la preparazione di attacchi successivi sul cluster.",
+  "recommendations": [
+   "Disabilitare la porta di sola lettura (readOnlyPort 0)",
+   "Bloccarla con firewall su tutti i nodi",
+   "Usare la porta 10250 autenticata"
+  ],
+  "references": []
+ },
+ {
+  "port": 10256,
+  "protocol": "tcp",
+  "service": "kube-proxy-health",
+  "name": "kube-proxy health check",
+  "description": "Porta dei controlli di salute di kube-proxy su ogni nodo Kubernetes, usata dai bilanciatori per verificare che il nodo sia operativo. Espone solo informazioni di stato minime.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "kube-proxy"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Anche se espone poche informazioni, non serve ai client esterni e non andrebbe raggiungibile da reti non fidate.",
+  "recommendations": [
+   "Limitare la porta al traffico interno del cluster",
+   "Verificare lo stato dei nodi con gli strumenti di monitoraggio interni"
+  ],
+  "references": []
+ },
+ {
+  "port": 10257,
+  "protocol": "tcp",
+  "service": "kube-controller-manager",
+  "name": "Kubernetes controller-manager",
+  "description": "Porta sicura del kube-controller-manager, il componente del control plane che esegue i controller che mantengono lo stato desiderato del cluster. Va considerata parte del piano di controllo.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "kube-controller-manager"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "L'esposizione del control plane a reti non fidate è un rischio elevato per l'intero cluster, perché chi controlla questo componente può alterare le risorse di tutti i nodi.",
+  "recommendations": [
+   "Non esporre il control plane su Internet",
+   "Limitare l'accesso ai soli nodi master e agli amministratori",
+   "Mantenere TLS e autenticazione attivi"
+  ],
+  "references": []
+ },
+ {
+  "port": 10259,
+  "protocol": "tcp",
+  "service": "kube-scheduler",
+  "name": "Kubernetes scheduler",
+  "description": "Porta sicura del kube-scheduler, il componente del control plane che decide su quale nodo eseguire ogni pod. Come gli altri componenti del control plane, non va esposta.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "kube-scheduler"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Un accesso non autorizzato allo scheduler permette di osservare e influenzare la distribuzione dei carichi nel cluster. Il rischio principale deriva da un'esposizione di rete errata.",
+  "recommendations": [
+   "Limitare la porta ai nodi del control plane",
+   "Usare TLS e autorizzazione RBAC",
+   "Verificare le regole del firewall dei nodi master"
+  ],
+  "references": []
+ },
+ {
+  "port": 10809,
+  "protocol": "tcp",
+  "service": "nbd",
+  "name": "Network Block Device",
+  "description": "Porta del protocollo Network Block Device (NBD), che permette di esportare dischi o immagini su rete come se fossero dispositivi a blocchi locali. È usato per storage remoto e per il boot di sistemi via rete.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "nbd-server",
+   "qemu-nbd"
+  ],
+  "typical_devices": [
+   "nas",
+   "linux-server"
+  ],
+  "notes": "Il protocollo non prevede cifratura né autenticazione robusta nativa, quindi chiunque raggiunga la porta può leggere o scrivere i dati esportati.",
+  "recommendations": [
+   "Limitare l'accesso con ACL e firewall",
+   "Usare tunnel VPN o TLS per il traffico",
+   "Esportare solo i dispositivi necessari, preferibilmente in sola lettura"
+  ],
+  "references": []
+ },
+ {
+  "port": 11112,
+  "protocol": "tcp",
+  "service": "dicom",
+  "name": "DICOM",
+  "description": "Porta predefinita del protocollo DICOM, usato per la trasmissione e l'archiviazione di immagini mediche come radiografie, TAC e risonanze tra apparecchiature e sistemi PACS. È molto diffuso in ambito ospedaliero.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "PACS",
+   "dcm4chee",
+   "Orthanc"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "I sistemi PACS contengono dati sanitari sensibili; molte installazioni non usano TLS e sono esposte in reti ospedaliere poco segmentate, con controlli di accesso basati solo sull'AE title.",
+  "recommendations": [
+   "Segmentare la rete sanitaria dalla rete generica",
+   "Usare DICOM su TLS dove supportato",
+   "Autorizzare solo gli AE title noti"
+  ],
+  "references": []
+ },
+ {
+  "port": 11211,
+  "protocol": "tcp/udp",
+  "service": "memcached",
+  "name": "Memcached",
+  "description": "Porta predefinita di Memcached, sistema di cache in memoria usato per accelerare applicazioni web e database. Il protocollo testuale permette di leggere e scrivere dati direttamente.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "memcached"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server",
+   "database-server"
+  ],
+  "notes": "Istanze esposte senza autenticazione sono state sfruttate per amplificare attacchi DDoS via UDP, con traffico di risposta molto più grande della richiesta. Chi accede alla porta può anche leggere i dati in cache, spesso sensibili come sessioni.",
+  "recommendations": [
+   "Disabilitare UDP (opzione -U 0)",
+   "Ascoltare solo su localhost o sulla rete interna (opzione -l)",
+   "Limitare l'accesso con firewall"
+  ],
+  "references": []
+ },
+ {
+  "port": 11371,
+  "protocol": "tcp",
+  "service": "hkp",
+  "name": "OpenPGP HKP keyserver",
+  "description": "Porta del protocollo HKP (OpenPGP HTTP Keyserver), usato per pubblicare e cercare chiavi pubbliche OpenPGP su server di chiavi. È comunemente usata da gestori di chiavi e client di posta cifrata.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "SKS keyserver",
+   "Hockeypuck"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "I server di chiavi sono pubblici per natura; i rischi riguardano soprattutto la disponibilità del servizio e la gestione di chiavi revocate o malevole.",
+  "recommendations": [
+   "Mantenere il software del keyserver aggiornato",
+   "Verificare sempre le impronte delle chiavi prima di fidarsi",
+   "Usare HKPS (HTTPS) quando possibile"
+  ],
+  "references": []
+ },
+ {
+  "port": 12201,
+  "protocol": "udp",
+  "service": "gelf",
+  "name": "Graylog GELF",
+  "description": "Porta predefinita del formato GELF (Graylog Extended Log Format), con cui applicazioni e apparati inviano log al server Graylog via UDP o TCP. È la porta di ingresso dei log centralizzati.",
+  "category": "monitoring",
+  "risk": "low",
+  "common_software": [
+   "Graylog",
+   "Graylog Sidecar"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "I messaggi UDP non sono autenticati e possono essere falsificati, alterando i log; l'invio su UDP può anche perdere messaggi senza segnalazione.",
+  "recommendations": [
+   "Usare TCP con TLS quando possibile",
+   "Limitare le sorgenti ai soli sistemi noti",
+   "Monitorare la perdita di messaggi"
+  ],
+  "references": []
+ },
+ {
+  "port": 12345,
+  "protocol": "tcp",
+  "service": "netbus",
+  "name": "NetBus",
+  "description": "Porta predefinita del trojan NetBus, uno dei primi strumenti di accesso remoto diffusi per Windows alla fine degli anni '90. Permetteva a un attaccante di controllare il computer infetto tramite una connessione TCP.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "NetBus"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "NetBus era distribuito tramite allegati e programmi modificati; la presenza di questa porta in ascolto è un forte indicatore di compromissione su sistemi Windows.",
+  "recommendations": [
+   "Eseguire una scansione antimalware completa",
+   "Controllare processi, servizi e voci di avvio automatico",
+   "Se la compromissione è confermata, reinstallare il sistema"
+  ],
+  "references": []
+ },
+ {
+  "port": 12346,
+  "protocol": "tcp",
+  "service": "netbus-variant",
+  "name": "NetBus (variante)",
+  "description": "Porta associata a una variante del trojan NetBus, che usava questa porta come alternativa alla 12345 per sfuggire ai filtri semplici. Lo scopo del malware è il controllo remoto del sistema infetto.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "NetBus (varianti)"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "Le varianti di NetBus sono spesso collegate a programmi crackati e a installazioni non verificate. Un servizio sconosciuto su questa porta va trattato come sospetto.",
+  "recommendations": [
+   "Verificare il processo in ascolto con netstat -ano",
+   "Eseguire una scansione con un antimalware aggiornato",
+   "Bloccare la porta in ingresso con firewall"
+  ],
+  "references": []
+ },
+ {
+  "port": 13720,
+  "protocol": "tcp",
+  "service": "netbackup-bpcd",
+  "name": "Veritas NetBackup",
+  "description": "Porta del servizio di comunicazione di Veritas NetBackup, la piattaforma di backup aziendale. Viene usata per il dialogo tra server di backup, media server e client.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "Veritas NetBackup"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "nas"
+  ],
+  "notes": "In passato sono state rilasciate patch urgenti per vulnerabilità dei componenti NetBackup. Un accesso non autorizzato a un server di backup espone tutti i dati protetti.",
+  "recommendations": [
+   "Mantenere NetBackup aggiornato alle patch di sicurezza",
+   "Limitare la porta ai soli client e media server autorizzati",
+   "Usare la cifratura TLS dove disponibile"
+  ],
+  "references": []
+ },
+ {
+  "port": 13782,
+  "protocol": "tcp",
+  "service": "netbackup-bpcd-alt",
+  "name": "Veritas NetBackup (bpcd)",
+  "description": "Porta del demone bpcd di NetBackup, che gestisce i comandi inviati dal server di backup ai client durante le operazioni di salvataggio e ripristino.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "Veritas NetBackup"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Un demone raggiungibile da reti non fidate può essere usato per tentare di eseguire operazioni non autorizzate sul client. Le stesse raccomandazioni valgono per la porta 13720.",
+  "recommendations": [
+   "Limitare l'accesso al server di backup autorizzato",
+   "Tenere il client NetBackup aggiornato",
+   "Monitorare i log di accesso del demone"
+  ],
+  "references": []
+ },
+ {
+  "port": 15000,
+  "protocol": "tcp",
+  "service": "envoy-admin",
+  "name": "Envoy admin",
+  "description": "Porta predefinita dell'interfaccia di amministrazione di Envoy, il proxy usato come sidecar nelle service mesh come Istio. Espone endpoint per statistiche, configurazione e, in alcuni casi, per arrestare il proxy.",
+  "category": "development",
+  "risk": "high",
+  "common_software": [
+   "Envoy",
+   "Istio"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "L'interfaccia admin non richiede autenticazione per default; un accesso esterno può rivelare configurazioni, indirizzi interni e permettere modifiche operative sul traffico.",
+  "recommendations": [
+   "Associare l'interfaccia admin a localhost",
+   "Bloccare la porta a livello di rete",
+   "Monitorare gli accessi agli endpoint di amministrazione"
+  ],
+  "references": []
+ },
+ {
+  "port": 15672,
+  "protocol": "tcp",
+  "service": "rabbitmq-management",
+  "name": "RabbitMQ management",
+  "description": "Porta dell'interfaccia web di gestione di RabbitMQ, il broker di messaggi basato su AMQP. Permette di controllare code, exchange, connessioni e utenti dal browser.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "RabbitMQ"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Le credenziali predefinite guest/guest sono limitate a localhost, ma istanze con account deboli o senza TLS sono un obiettivo frequente per accessi non autorizzati alla gestione dei messaggi.",
+  "recommendations": [
+   "Cambiare le credenziali predefinite e disabilitare l'utente guest",
+   "Abilitare HTTPS per l'interfaccia di gestione",
+   "Limitare l'accesso alla rete di amministrazione"
+  ],
+  "references": []
+ },
+ {
+  "port": 16010,
+  "protocol": "tcp",
+  "service": "hbase-master",
+  "name": "Apache HBase master UI",
+  "description": "Porta dell'interfaccia web del master di Apache HBase, il database NoSQL distribuito basato su Hadoop. Mostra lo stato delle tabelle, dei region server e le metriche del cluster.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Apache HBase"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "database-server"
+  ],
+  "notes": "L'interfaccia non richiede autenticazione per default e rivela struttura è stato del cluster, utili per pianificare un attacco ai dati.",
+  "recommendations": [
+   "Abilitare l'autenticazione e il controllo degli accessi",
+   "Limitare l'interfaccia alla rete di amministrazione",
+   "Disabilitare l'interfaccia se non serve"
+  ],
+  "references": []
+ },
+ {
+  "port": 16379,
+  "protocol": "tcp",
+  "service": "redis-cluster-bus",
+  "name": "Redis Cluster bus",
+  "description": "Porta del bus interno di un cluster Redis, usata dai nodi per scambiare stato, topologia e replica. Per convenzione corrisponde alla porta client più 10000.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Redis Cluster"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server"
+  ],
+  "notes": "Il bus di cluster non va esposto: chi lo raggiunge può alterare la topologia del cluster. Redis senza autenticazione è un obiettivo frequente di attacchi automatici.",
+  "recommendations": [
+   "Esporre il bus solo sulla rete interna del cluster",
+   "Abilitare autenticazione e TLS su Redis",
+   "Bloccare la porta con firewall verso l'esterno"
+  ],
+  "references": []
+ },
+ {
+  "port": 16384,
+  "protocol": "udp",
+  "service": "rtp",
+  "name": "RTP (intervallo dinamico)",
+  "description": "Inizio dell'intervallo tipico per i flussi RTP (Real-time Transport Protocol), usati per trasmettere audio e video nelle chiamate VoIP e nelle videoconferenze. L'intervallo comune va da 16384 a 32767 e dipende dall'applicazione.",
+  "category": "messaging",
+  "risk": "low",
+  "common_software": [
+   "SIP softphone",
+   "WebRTC",
+   "Asterisk",
+   "FreePBX"
+  ],
+  "typical_devices": [
+   "voip-phone",
+   "smartphone"
+  ],
+  "notes": "Il traffico RTP non cifrato può essere intercettato; SRTP ne protegge il contenuto e riduce il rischio di intercettazione di chiamate.",
+  "recommendations": [
+   "Usare SRTP per la cifratura dei flussi",
+   "Configurare QoS per il traffico voce",
+   "Limitare il range RTP nei firewall al minimo necessario"
+  ],
+  "references": []
+ },
+ {
+  "port": 16686,
+  "protocol": "tcp",
+  "service": "jaeger-ui",
+  "name": "Jaeger UI",
+  "description": "Porta dell'interfaccia web di Jaeger, il sistema di tracing distribuito usato per analizzare il percorso delle richieste tra microservizi. Mostra tempi, dipendenze e errori.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "Jaeger"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "L'interfaccia non ha autenticazione nativa e può rivelare nomi di servizi, endpoint e parti di dati delle richieste.",
+  "recommendations": [
+   "Proteggere l'interfaccia con un proxy che richieda autenticazione",
+   "Limitarla alla rete interna",
+   "Evitare di registrare dati sensibili nelle tracce"
+  ],
+  "references": []
+ },
+ {
+  "port": 16959,
+  "protocol": "tcp",
+  "service": "subseven-variant",
+  "name": "SubSeven (variante)",
+  "description": "Porta associata ad alcune varianti del trojan SubSeven, che aprono un canale di controllo remoto sul computer infetto. È usata dai client degli attaccanti per collegarsi alle vittime.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "SubSeven (varianti)"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "SubSeven, diffuso dal 1999, permetteva di rubare password, registrare la tastiera e controllare il desktop. Un servizio in ascolto su questa porta va considerato un possibile indicatore di compromissione.",
+  "recommendations": [
+   "Eseguire una scansione antimalware completa e offline",
+   "Verificare processi, servizi e chiavi di avvio",
+   "Cambiare tutte le password dopo la pulizia"
+  ],
+  "references": []
+ },
+ {
+  "port": 16992,
+  "protocol": "tcp",
+  "service": "intel-amt-http",
+  "name": "Intel AMT (HTTP)",
+  "description": "Porta HTTP di Intel Active Management Technology (AMT), tecnologia di gestione fuori banda integrata in molti processori Intel. Consente l'accesso remoto all'hardware anche con il sistema spento.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "Intel AMT",
+   "Intel ME"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "La vulnerabilità CVE-2017-5689 permetteva a un attaccante in rete di ottenere accesso con privilegi elevati alla gestione AMT. Su reti non segmentate la presenza di questo servizio è un rischio serio.",
+  "recommendations": [
+   "Aggiornare il firmware Intel ME e AMT",
+   "Disabilitare AMT se non viene usato",
+   "Segmentare la rete di gestione dalla rete utenti"
+  ],
+  "references": []
+ },
+ {
+  "port": 16993,
+  "protocol": "tcp",
+  "service": "intel-amt-https",
+  "name": "Intel AMT (HTTPS)",
+  "description": "Porta HTTPS di Intel AMT, usata per l'interfaccia di gestione cifrata dell'hardware. Permette di gestire accensione, spegnimento, BIOS e console remota del computer.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "Intel AMT",
+   "Intel ME"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "Anche con HTTPS il rischio resta alto se il firmware non è aggiornato o se le credenziali di AMT sono deboli. Lo stesso problema di CVE-2017-5689 riguarda questa interfaccia.",
+  "recommendations": [
+   "Aggiornare il firmware e cambiare le credenziali di AMT",
+   "Limitare l'accesso alla rete di gestione",
+   "Disabilitare il provisioning se non usato"
+  ],
+  "references": []
+ },
+ {
+  "port": 16994,
+  "protocol": "tcp",
+  "service": "intel-amt-redirect",
+  "name": "Intel AMT redirection",
+  "description": "Porta di redirezione di Intel AMT per le sessioni KVM (video, tastiera e mouse) e per la console seriale (Serial-over-LAN). Permette console remote anche sul computer spento.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "Intel AMT",
+   "MeshCommander"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "Stesso rischio di AMT: il controllo dell'hardware remoto è molto potente. Se abilitata senza protezione, consente console remote persistenti non visibili all'utente.",
+  "recommendations": [
+   "Disabilitare la redirezione se non necessaria",
+   "Aggiornare il firmware Intel ME",
+   "Verificare le credenziali e i certificati di gestione"
+  ],
+  "references": []
+ },
+ {
+  "port": 17500,
+  "protocol": "tcp",
+  "service": "dropbox-lansync",
+  "name": "Dropbox LAN Sync",
+  "description": "Porta usata dal client Dropbox per la sincronizzazione LAN, con cui più computer sulla stessa rete si scambiano file senza passare dal cloud. La funzione accelera il trasferimento tra dispositivi vicini.",
+  "category": "file-transfer",
+  "risk": "low",
+  "common_software": [
+   "Dropbox"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "mac"
+  ],
+  "notes": "Il servizio può rivelare la presenza del client e dei nomi dei file in sincronizzazione agli altri host della rete locale. Su reti pubbliche o condivise è meglio disattivarlo.",
+  "recommendations": [
+   "Disattivare LAN Sync se non serve",
+   "Usare il client sempre aggiornato",
+   "Evitare la sincronizzazione su reti non fidate"
+  ],
+  "references": []
+ },
+ {
+  "port": 19000,
+  "protocol": "tcp",
+  "service": "expo-metro",
+  "name": "Expo / Metro bundler",
+  "description": "Porta predefinita del server di sviluppo Metro usato dall'ambiente Expo per React Native, che serve il bundle JavaScript alle app in sviluppo sui dispositivi di test.",
+  "category": "development",
+  "risk": "low",
+  "common_software": [
+   "Expo",
+   "React Native Metro"
+  ],
+  "typical_devices": [
+   "mac",
+   "windows-pc"
+  ],
+  "notes": "Il server di sviluppo non va esposto pubblicamente: può servire il codice sorgente dell'applicazione e accettare richieste di debug. Su reti condivise è preferibile usare un tunnel controllato.",
+  "recommendations": [
+   "Usare la rete locale fidata o un tunnel protetto",
+   "Non lasciare il server attivo su reti pubbliche",
+   "Chiudere il server quando non serve"
+  ],
+  "references": []
+ },
+ {
+  "port": 19132,
+  "protocol": "udp",
+  "service": "minecraft-bedrock",
+  "name": "Minecraft Bedrock",
+  "description": "Porta predefinita di Minecraft Bedrock Edition (console, smartphone e Windows), usata per le partite multigiocatore via UDP. Il server dedicato usa questa porta per accettare i giocatori.",
+  "category": "gaming",
+  "risk": "low",
+  "common_software": [
+   "Minecraft Bedrock Dedicated Server"
+  ],
+  "typical_devices": [
+   "game-console",
+   "smartphone",
+   "windows-pc"
+  ],
+  "notes": "I server pubblici sono esposti a DDoS e a exploit di add-on o plugin non verificati. Mantenere il server aggiornato e limitare chi può entrare riduce il rischio.",
+  "recommendations": [
+   "Mantenere il server aggiornato",
+   "Usare una whitelist per i giocatori",
+   "Proteggere il server con firewall o un servizio anti-DDoS"
+  ],
+  "references": []
+ },
+ {
+  "port": 19302,
+  "protocol": "udp",
+  "service": "google-stun",
+  "name": "Google STUN",
+  "description": "Porta dei server STUN di Google, usati dalle applicazioni WebRTC per scoprire il proprio indirizzo pubblico e stabilire connessioni dirette per chiamate audio e video nel browser e nelle app.",
+  "category": "messaging",
+  "risk": "low",
+  "common_software": [
+   "WebRTC",
+   "Google Meet",
+   "Chrome"
+  ],
+  "typical_devices": [
+   "smartphone",
+   "windows-pc"
+  ],
+  "notes": "Il traffico STUN rivela l'indirizzo IP pubblico, ma è un servizio standard è necessario per la comunicazione in tempo reale. Il rischio è basso e legato alla privacy.",
+  "recommendations": [
+   "Bloccare STUN verso l'esterno solo se la policy aziendale lo richiede",
+   "Usare TURN con TLS nelle reti molto restrittive",
+   "Monitorare le connessioni anomale"
+  ],
+  "references": []
+ },
+ {
+  "port": 19999,
+  "protocol": "tcp",
+  "service": "netdata",
+  "name": "Netdata dashboard",
+  "description": "Porta predefinita della dashboard web di Netdata, un sistema di monitoraggio in tempo reale che raccoglie metriche di sistema e dei servizi con granularità al secondo.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "Netdata"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas",
+   "windows-pc"
+  ],
+  "notes": "La dashboard è accessibile senza autenticazione per default e mostra dettagli su processi, servizi, configurazione e rete dell'host. Esporla su Internet è un errore comune.",
+  "recommendations": [
+   "Limitare l'accesso con firewall o reverse proxy con autenticazione",
+   "Disabilitare la dashboard se si usa solo la cloud di Netdata",
+   "Aggiornare Netdata regolarmente"
+  ],
+  "references": []
+ },
+ {
+  "port": 20000,
+  "protocol": "tcp",
+  "service": "dnp3",
+  "name": "DNP3 / Usermin",
+  "description": "Porta predefinita del protocollo DNP3 (Distributed Network Protocol), usato nei sistemi SCADA per controllare reti elettriche, idriche e industriali. Sulla stessa porta può trovarsi anche il pannello Usermin per la gestione degli utenti.",
+  "category": "other",
+  "risk": "high",
+  "common_software": [
+   "DNP3",
+   "Usermin"
+  ],
+  "typical_devices": [
+   "iot",
+   "switch"
+  ],
+  "notes": "Molti dispositivi DNP3 non hanno autenticazione nativa, e la modalità Secure Authentication è poco adottata. Un accesso non autorizzato può alterare comandi su impianti reali, con effetti fisici.",
+  "recommendations": [
+   "Segmentare la rete OT dalla rete IT",
+   "Filtrare DNP3 con firewall industriali",
+   "Abilitare Secure Authentication dove supportato"
+  ],
+  "references": []
+ },
+ {
+  "port": 20034,
+  "protocol": "tcp",
+  "service": "netbus-pro",
+  "name": "NetBus Pro",
+  "description": "Porta predefinita di NetBus Pro, la versione successiva del trojan NetBus con funzioni di controllo remoto estese. Permetteva di gestire file, processi e dispositivi della vittima.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "NetBus Pro"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "NetBus Pro è stato diffuso con tecniche di distribuzione analoghe alla versione base. La presenza della porta in ascolto è un forte indicatore di compromissione.",
+  "recommendations": [
+   "Eseguire una scansione antimalware completa",
+   "Controllare servizi e processi con connessioni in ingresso",
+   "Reinstallare il sistema se la compromissione è confermata"
+  ],
+  "references": []
+ },
+ {
+  "port": 21027,
+  "protocol": "udp",
+  "service": "syncthing-discovery",
+  "name": "Syncthing local discovery",
+  "description": "Porta UDP usata da Syncthing per il rilevamento locale dei dispositivi, con cui i nodi della stessa rete si trovano senza un server centrale. È la base della sincronizzazione peer-to-peer.",
+  "category": "file-transfer",
+  "risk": "low",
+  "common_software": [
+   "Syncthing"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "nas",
+   "mac",
+   "smartphone"
+  ],
+  "notes": "Il rilevamento può rivelare la presenza di nodi Syncthing nella rete locale. La sincronizzazione è cifrata, ma va configurata accettando solo dispositivi fidati.",
+  "recommendations": [
+   "Accettare solo i dispositivi noti",
+   "Disattivare il rilevamento locale su reti pubbliche",
+   "Mantenere Syncthing aggiornato"
+  ],
+  "references": []
+ },
+ {
+  "port": 22000,
+  "protocol": "tcp",
+  "service": "syncthing",
+  "name": "Syncthing sync",
+  "description": "Porta predefinita per le connessioni di sincronizzazione tra dispositivi Syncthing, usata per trasferire file cifrati direttamente tra i nodi. Non richiede un server cloud.",
+  "category": "file-transfer",
+  "risk": "low",
+  "common_software": [
+   "Syncthing"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "nas",
+   "mac",
+   "smartphone"
+  ],
+  "notes": "Le connessioni sono protette da TLS con chiavi per dispositivo. Il rischio riguarda soprattutto le cartelle condivise con troppi nodi e la GUI esposta (porta 8384) su Internet.",
+  "recommendations": [
+   "Non esporre la GUI di Syncthing (porta 8384) su Internet",
+   "Confermare solo i dispositivi noti",
+   "Mantenere il client aggiornato"
+  ],
+  "references": []
+ },
+ {
+  "port": 24007,
+  "protocol": "tcp",
+  "service": "glusterfs",
+  "name": "GlusterFS management",
+  "description": "Porta del demone di gestione di GlusterFS, il file system distribuito usato per condividere storage tra più server Linux. Coordina i volumi e i brick del cluster.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "GlusterFS"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas"
+  ],
+  "notes": "Se la porta è accessibile da reti non fidate, un attaccante può alterare la configurazione dei volumi. I brick usano porte dinamiche a partire da 49152.",
+  "recommendations": [
+   "Limitare la porta alla rete del cluster",
+   "Usare TLS per la comunicazione tra nodi",
+   "Controllare regolarmente i permessi dei volumi"
+  ],
+  "references": []
+ },
+ {
+  "port": 24224,
+  "protocol": "tcp",
+  "service": "fluentd-forward",
+  "name": "Fluentd forward",
+  "description": "Porta predefinita del protocollo Forward di Fluentd, usato per raccogliere e inoltrare log tra agenti e collettori. È il canale principale di trasporto dei log in molte pipeline.",
+  "category": "monitoring",
+  "risk": "low",
+  "common_software": [
+   "Fluentd",
+   "Fluent Bit"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Per default i messaggi non sono cifrati né autenticati, quindi possono essere intercettati o falsificati sulla rete.",
+  "recommendations": [
+   "Abilitare TLS e l'autenticazione a chiave condivisa",
+   "Limitare la porta alla rete dei log",
+   "Monitorare le sorgenti collegate"
+  ],
+  "references": []
+ },
+ {
+  "port": 24554,
+  "protocol": "tcp",
+  "service": "binkp",
+  "name": "BinkP (FidoNet)",
+  "description": "Porta del protocollo BinkP, usato dalla rete FidoNet per lo scambio di posta e file tra nodi BBS. È un protocollo storico ancora usato da alcune reti amatoriali.",
+  "category": "file-transfer",
+  "risk": "low",
+  "common_software": [
+   "Binkd",
+   "Mystic BBS"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "È un protocollo datato, spesso senza cifratura. Esporre un nodo BBS a Internet può facilitare accessi non autorizzati.",
+  "recommendations": [
+   "Limitare i nodi autorizzati",
+   "Mantenere il software aggiornato",
+   "Usare un firewall dedicato"
+  ],
+  "references": []
+ },
+ {
+  "port": 24800,
+  "protocol": "tcp",
+  "service": "synergy",
+  "name": "Synergy / Barrier",
+  "description": "Porta predefinita di Synergy e del suo fork Barrier, software che permette di usare un'unica tastiera è un mouse per controllare più computer sulla stessa scrivania.",
+  "category": "remote-access",
+  "risk": "medium",
+  "common_software": [
+   "Synergy",
+   "Barrier",
+   "Input Leap"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "mac"
+  ],
+  "notes": "Nelle versioni datate il traffico può non essere cifrato. Chi raggiunge la porta può inviare input e intercettare ciò che si digita, incluse le password.",
+  "recommendations": [
+   "Abilitare la cifratura TLS",
+   "Limitare la porta alla rete locale fidata",
+   "Aggiornare il software a una versione recente"
+  ],
+  "references": []
+ },
+ {
+  "port": 25565,
+  "protocol": "tcp",
+  "service": "minecraft",
+  "name": "Minecraft Java",
+  "description": "Porta predefinita del server Minecraft Java Edition, usata dai giocatori per connettersi al server multigiocatore via TCP. È una delle porte di gioco più note in Internet.",
+  "category": "gaming",
+  "risk": "low",
+  "common_software": [
+   "Minecraft Java Edition",
+   "Paper",
+   "Spigot"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "I server pubblici sono bersaglio di tentativi di accesso sugli account e di exploit in plugin non aggiornati. La whitelist e l'autenticazione premium riducono il rischio.",
+  "recommendations": [
+   "Attivare la whitelist",
+   "Mantenere server e plugin aggiornati",
+   "Limitare i permessi degli amministratori"
+  ],
+  "references": []
+ },
+ {
+  "port": 25672,
+  "protocol": "tcp",
+  "service": "rabbitmq-erlang-dist",
+  "name": "RabbitMQ distribuzione Erlang",
+  "description": "Porta di distribuzione Erlang usata da RabbitMQ per la comunicazione tra nodi di un cluster. Il valore predefinito è 25672, ma può essere assegnato in un intervallo dinamico.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "RabbitMQ",
+   "Erlang/OTP"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il canale di distribuzione Erlang permette il controllo del nodo a chi conosce il cookie Erlang; un cookie debole o copiato in chiaro è un rischio concreto.",
+  "recommendations": [
+   "Usare un cookie Erlang lungo e riservato",
+   "Limitare l'accesso ai soli nodi del cluster",
+   "Abilitare TLS per la distribuzione"
+  ],
+  "references": []
+ },
+ {
+  "port": 25826,
+  "protocol": "udp",
+  "service": "collectd",
+  "name": "collectd network",
+  "description": "Porta predefinita del protocollo di rete di collectd, il demone che raccoglie metriche di sistema e le invia a sistemi di monitoraggio via UDP. È usata per centralizzare le metriche di più host.",
+  "category": "monitoring",
+  "risk": "low",
+  "common_software": [
+   "collectd"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "I pacchetti UDP non autenticati possono essere falsificati per alterare le metriche. Il plugin network supporta i livelli di sicurezza sign ed encrypt.",
+  "recommendations": [
+   "Usare i livelli di sicurezza sign o encrypt",
+   "Limitare l'origine dei pacchetti con firewall",
+   "Monitorare anomalie nei dati ricevuti"
+  ],
+  "references": []
+ },
+ {
+  "port": 26000,
+  "protocol": "udp",
+  "service": "quake",
+  "name": "Quake (server)",
+  "description": "Porta predefinita dei server di gioco Quake originale, usata per le partite multigiocatore via UDP. È una porta storica legata a un gioco molto datato.",
+  "category": "gaming",
+  "risk": "low",
+  "common_software": [
+   "Quake",
+   "Quake Engine"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "Il gioco e i server non ricevono aggiornamenti da anni; i server esposti possono essere soggetti a exploit del protocollo legacy e a DoS.",
+  "recommendations": [
+   "Eseguire il server solo su rete locale o isolata",
+   "Usare versioni dell'engine aggiornate dalla comunità",
+   "Limitare l'accesso con firewall"
+  ],
+  "references": []
+ },
+ {
+  "port": 26257,
+  "protocol": "tcp",
+  "service": "cockroachdb",
+  "name": "CockroachDB",
+  "description": "Porta predefinita di CockroachDB, database SQL distribuito, usata per le connessioni client e per la comunicazione tra i nodi del cluster.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "CockroachDB"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server"
+  ],
+  "notes": "Senza certificati TLS e autenticazione, un nodo esposto permette l'accesso ai dati. L'interfaccia HTTP di amministrazione va protetta separatamente.",
+  "recommendations": [
+   "Abilitare TLS e l'autenticazione dei client",
+   "Limitare la porta alla rete interna",
+   "Proteggere l'interfaccia di amministrazione"
+  ],
+  "references": []
+ },
+ {
+  "port": 26379,
+  "protocol": "tcp",
+  "service": "redis-sentinel",
+  "name": "Redis Sentinel",
+  "description": "Porta predefinita di Redis Sentinel, il servizio che monitora le istanze Redis e gestisce il failover automatico quando un nodo principale non risponde.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Redis Sentinel"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server"
+  ],
+  "notes": "Sentinel senza autenticazione permette di alterare la topologia del cluster Redis e di promuovere nodi non legittimi. Le istanze non vanno esposte a Internet.",
+  "recommendations": [
+   "Proteggere Sentinel con password e TLS",
+   "Limitare la porta alla rete interna",
+   "Monitorare i cambi di ruolo dei nodi"
+  ],
+  "references": []
+ },
+ {
+  "port": 27000,
+  "protocol": "tcp",
+  "service": "flexlm",
+  "name": "FlexNet license manager",
+  "description": "Porta del gestore di licenze FlexNet (FlexLM), usato da molti software professionali per validare le licenze in rete. Il demone di licenza è spesso in esecuzione su un server aziendale.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "FlexNet Publisher",
+   "MATLAB",
+   "Autodesk"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "In passato sono state segnalate vulnerabilità nei demoni di licenza, e il servizio gira spesso con privilegi elevati. Un'esposizione su reti non fidate va evitata.",
+  "recommendations": [
+   "Mantenere aggiornato il gestore di licenze",
+   "Limitare la porta alla rete aziendale",
+   "Eseguire il servizio con i privilegi minimi"
+  ],
+  "references": []
+ },
+ {
+  "port": 27015,
+  "protocol": "tcp/udp",
+  "service": "steam-srcds",
+  "name": "Valve Source server",
+  "description": "Porta predefinita dei server dedicati Valve (motore Source), usata da giochi come Counter-Strike, Team Fortress e Garry's Mod per query e connessioni dei giocatori.",
+  "category": "gaming",
+  "risk": "medium",
+  "common_software": [
+   "Counter-Strike",
+   "Garry's Mod",
+   "Team Fortress 2",
+   "Steam"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "I server pubblici sono oggetto di attacchi DDoS con query UDP amplificate e di exploit in mod non verificate. Anche la console RCON, se con password debole, permette il controllo del server.",
+  "recommendations": [
+   "Mantenere il server e le mod aggiornati",
+   "Usare una password RCON forte o disabilitarla",
+   "Limitare le query e usare protezioni anti-DDoS"
+  ],
+  "references": []
+ },
+ {
+  "port": 27017,
+  "protocol": "tcp",
+  "service": "mongodb",
+  "name": "MongoDB",
+  "description": "Porta predefinita di MongoDB, il database NoSQL orientato ai documenti, usata per tutte le connessioni dei client. È una delle porte di database più esposte per errore su Internet.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "MongoDB"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "Dal 2017 migliaia di istanze MongoDB senza autenticazione sono state svuotate e riscattate da attacchi automatici. Un'istanza senza autenticazione esposta va considerata compromessa.",
+  "recommendations": [
+   "Abilitare autenticazione e TLS",
+   "Limitare il bind ad IP interni",
+   "Mantenere la versione del server aggiornata"
+  ],
+  "references": []
+ },
+ {
+  "port": 27018,
+  "protocol": "tcp",
+  "service": "mongodb-shard",
+  "name": "MongoDB shard",
+  "description": "Porta predefinita dei shard server di MongoDB in un cluster distribuito, usata per ripartire i dati tra i nodi. È raggiungibile dal router del cluster e dai client autorizzati.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "MongoDB"
+  ],
+  "typical_devices": [
+   "database-server"
+  ],
+  "notes": "Stesso rischio della porta 27017: un accesso non autenticato espone i dati dello shard. Il traffico interno del cluster va isolato.",
+  "recommendations": [
+   "Abilitare autenticazione interna e TLS",
+   "Isolare i nodi shard su una rete dedicata",
+   "Limitare l'accesso con firewall"
+  ],
+  "references": []
+ },
+ {
+  "port": 27019,
+  "protocol": "tcp",
+  "service": "mongodb-config",
+  "name": "MongoDB config server",
+  "description": "Porta predefinita dei server di configurazione di MongoDB, che mantengono i metadati del cluster sharded: quali dati si trovano su quale shard.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "MongoDB"
+  ],
+  "typical_devices": [
+   "database-server"
+  ],
+  "notes": "Chi controlla i server di configurazione può alterare la distribuzione dei dati e leggerne la struttura. È uno dei componenti più sensibili di un cluster MongoDB.",
+  "recommendations": [
+   "Abilitare autenticazione e TLS sui config server",
+   "Limitare l'accesso ai soli router e amministratori",
+   "Eseguire backup dei metadati"
+  ],
+  "references": []
+ },
+ {
+  "port": 27036,
+  "protocol": "tcp/udp",
+  "service": "steam-remote-play",
+  "name": "Steam Remote Play",
+  "description": "Porta usata da Steam per Remote Play e lo streaming dei giochi tra dispositivi, insieme a porte UDP dedicate nell'intervallo 27031-27036. Permette di giocare sul PC da un altro dispositivo in casa.",
+  "category": "gaming",
+  "risk": "low",
+  "common_software": [
+   "Steam",
+   "Steam Link"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "smartphone"
+  ],
+  "notes": "Il traffico è cifrato. Il rischio riguarda soprattutto l'esposizione del PC di gioco su Internet senza firewall.",
+  "recommendations": [
+   "Usare Remote Play solo sulla rete domestica",
+   "Non inoltrare porte verso il PC da Internet",
+   "Mantenere Steam aggiornato"
+  ],
+  "references": []
+ },
+ {
+  "port": 27374,
+  "protocol": "tcp",
+  "service": "subseven",
+  "name": "SubSeven",
+  "description": "Porta predefinita del trojan SubSeven, che consente di controllare da remoto un PC Windows infetto: accesso ai file, tastiera, webcam e password salvate. È uno dei trojan più diffusi della storia.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "SubSeven"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "Diffuso dal 1999, con molte varianti che hanno circolato per anni. La presenza della porta in ascolto indica una compromissione: il computer va ripulito e le credenziali cambiate.",
+  "recommendations": [
+   "Isolare il computer dalla rete",
+   "Eseguire una scansione antimalware completa da un supporto sicuro",
+   "Cambiare tutte le password dopo la pulizia"
+  ],
+  "references": []
+ },
+ {
+  "port": 27500,
+  "protocol": "udp",
+  "service": "quakeworld",
+  "name": "QuakeWorld",
+  "description": "Porta predefinita dei server QuakeWorld, la versione multigiocatore di Quake basata su UDP. Il protocollo è storico è usato ancora da alcune comunità.",
+  "category": "gaming",
+  "risk": "low",
+  "common_software": [
+   "QuakeWorld",
+   "FTE QuakeWorld"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "Il protocollo non è cifrato e non è più sviluppato. I server pubblici possono essere colpiti da flood UDP e da richieste di stato amplificate.",
+  "recommendations": [
+   "Limitare i server a reti private",
+   "Usare client e server aggiornati dalla comunità",
+   "Applicare limiti di frequenza sulle richieste"
+  ],
+  "references": []
+ },
+ {
+  "port": 27960,
+  "protocol": "udp",
+  "service": "quake3",
+  "name": "Quake III Arena",
+  "description": "Porta predefinita dei server di Quake III Arena, lo sparatutto in prima persona che usa UDP per le partite multigiocatore. Il protocollo è stato esteso da molte comunità di modding.",
+  "category": "gaming",
+  "risk": "low",
+  "common_software": [
+   "Quake III Arena",
+   "ioquake3"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "I server datati rispondono alle richieste di stato senza limiti e possono essere usati per attacchi di amplificazione UDP.",
+  "recommendations": [
+   "Limitare le risposte alle richieste di stato",
+   "Aggiornare il server ai client più recenti",
+   "Eseguire il server su rete privata quando possibile"
+  ],
+  "references": []
+ },
+ {
+  "port": 28015,
+  "protocol": "tcp",
+  "service": "rethinkdb",
+  "name": "RethinkDB driver",
+  "description": "Porta predefinita del driver di RethinkDB, database documentale con query in tempo reale. Coincide anche con la porta predefinita di alcuni server del gioco Rust, per cui un servizio su questa porta va identificato.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "RethinkDB",
+   "Rust (gioco)"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server"
+  ],
+  "notes": "Senza autenticazione un'istanza RethinkDB esposta è accessibile da chiunque nella rete. Ricevere connessioni da fonti non fidate è un rischio concreto.",
+  "recommendations": [
+   "Impostare una password di autenticazione",
+   "Limitare la porta alla rete interna",
+   "Verificare quale applicazione è in ascolto"
+  ],
+  "references": []
+ },
+ {
+  "port": 28017,
+  "protocol": "tcp",
+  "service": "mongodb-http",
+  "name": "MongoDB HTTP status",
+  "description": "Porta dell'interfaccia HTTP di stato di MongoDB, che nelle versioni più datate mostra informazioni diagnostiche e lo stato del server attraverso il browser.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "MongoDB"
+  ],
+  "typical_devices": [
+   "database-server"
+  ],
+  "notes": "Nelle versioni recenti l'interfaccia è disabilitata, ma se attiva senza autenticazione rivela configurazione, collezioni e statistiche del server.",
+  "recommendations": [
+   "Disabilitare l'interfaccia HTTP di stato",
+   "Usare versioni recenti di MongoDB",
+   "Limitare la porta alla rete interna"
+  ],
+  "references": []
+ },
+ {
+  "port": 28960,
+  "protocol": "tcp/udp",
+  "service": "call-of-duty",
+  "name": "Call of Duty online",
+  "description": "Porta usata da alcuni titoli Call of Duty per le partite online e la ricerca dei server, prevalentemente su UDP. Viene usata dai giocatori sulle console e sui PC.",
+  "category": "gaming",
+  "risk": "low",
+  "common_software": [
+   "Call of Duty"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "game-console"
+  ],
+  "notes": "Il traffico di gioco è esposto a DDoS e a exploit di protocollo nelle versioni più datate. Mantenere il gioco aggiornato riduce il rischio.",
+  "recommendations": [
+   "Mantenere il gioco è il sistema aggiornati",
+   "Usare protezioni anti-DDoS se si ospita un server",
+   "Evitare software non ufficiale per i cheat"
+  ],
+  "references": []
+ },
+ {
+  "port": 29418,
+  "protocol": "tcp",
+  "service": "gerrit-ssh",
+  "name": "Gerrit SSH",
+  "description": "Porta predefinita dell'accesso SSH a Gerrit Code Review, il server di revisione del codice basato su Git. Usata dagli sviluppatori per inviare e revisionare le modifiche.",
+  "category": "development",
+  "risk": "medium",
+  "common_software": [
+   "Gerrit"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Gerrit gestisce permessi sul codice sorgente: account con permessi ampi o chiavi SSH compromesse permettono di leggere e modificare i repository.",
+  "recommendations": [
+   "Usare chiavi SSH protette da passphrase",
+   "Revocare le chiavi dei collaboratori non attivi",
+   "Applicare il principio del minimo privilegio sui progetti"
+  ],
+  "references": []
+ },
+ {
+  "port": 30000,
+  "protocol": "tcp",
+  "service": "k8s-nodeport",
+  "name": "Kubernetes NodePort (intervallo 30000-32767)",
+  "description": "Inizio dell'intervallo NodePort di Kubernetes (30000-32767), usato per esporre servizi del cluster sulle porte dei nodi. Il numero 30000 è solo un esempio, perché l'intervallo è configurabile e ogni porta corrisponde a un servizio diverso.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "Kubernetes"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Ogni NodePort aperto è un punto d'ingresso verso il servizio. Esposizioni non volute su nodi pubblici sono comuni è spesso dimenticate.",
+  "recommendations": [
+   "Preferire Ingress o LoadBalancer con firewall",
+   "Limitare i NodePort tramite regole di rete",
+   "Verificare periodicamente i servizi esposti"
+  ],
+  "references": []
+ },
+ {
+  "port": 30033,
+  "protocol": "tcp",
+  "service": "teamspeak-filetransfer",
+  "name": "TeamSpeak 3 file transfer",
+  "description": "Porta TCP per il trasferimento file in TeamSpeak 3, usata per caricare e scaricare file sul server vocale. Permette agli utenti di scambiarsi documenti durante le chiamate.",
+  "category": "messaging",
+  "risk": "low",
+  "common_software": [
+   "TeamSpeak 3 Server"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Il trasferimento file può essere abusato per distribuire contenuti non desiderati. Limitare i permessi di upload riduce il rischio.",
+  "recommendations": [
+   "Limitare i permessi di upload agli utenti fidati",
+   "Controllare periodicamente i file presenti sul server",
+   "Aggiornare il server"
+  ],
+  "references": []
+ },
+ {
+  "port": 31337,
+  "protocol": "tcp/udp",
+  "service": "back-orifice",
+  "name": "Back Orifice",
+  "description": "Porta predefinita del trojan Back Orifice, creato nel 1998 come strumento di amministrazione remota e diffuso come backdoor. Il nome è un gioco di parole su Microsoft BackOffice, e il numero 31337 è il leetspeak di elite.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "Back Orifice",
+   "Back Orifice 2000"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "Permetteva il controllo completo di un PC Windows via rete, incluse le operazioni su file e registro. Un servizio in ascolto su questa porta è un forte indicatore di compromissione.",
+  "recommendations": [
+   "Eseguire una scansione antimalware completa",
+   "Verificare processi e servizi con connessioni di rete",
+   "Reinstallare il sistema se la compromissione è confermata"
+  ],
+  "references": []
+ },
+ {
+  "port": 32400,
+  "protocol": "tcp",
+  "service": "plex",
+  "name": "Plex Media Server",
+  "description": "Porta predefinita del server multimediale Plex, usata per l'interfaccia web e per le app client che riproducono film, musica e foto. È la porta principale per l'accesso al server.",
+  "category": "media-streaming",
+  "risk": "medium",
+  "common_software": [
+   "Plex Media Server"
+  ],
+  "typical_devices": [
+   "nas",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Il server può essere raggiungibile da Internet tramite accesso remoto. I rischi principali sono account condivisi, password deboli e versioni non aggiornate.",
+  "recommendations": [
+   "Usare l'accesso remoto solo con autenticazione forte",
+   "Disattivare l'accesso remoto se non serve",
+   "Mantenere Plex aggiornato"
+  ],
+  "references": []
+ },
+ {
+  "port": 32410,
+  "protocol": "udp",
+  "service": "plex-gdm",
+  "name": "Plex GDM discovery",
+  "description": "Porta UDP usata da Plex Media Server per la scoperta automatica dei server nella rete locale. Fa parte di un gruppo di porte nell'intervallo 32410-32414.",
+  "category": "media-streaming",
+  "risk": "low",
+  "common_software": [
+   "Plex Media Server",
+   "Plex Clients"
+  ],
+  "typical_devices": [
+   "nas",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Le trasmissioni di scoperta sono pensate per la sola rete locale. Se il segmento non è fidato, rivelano la presenza del server.",
+  "recommendations": [
+   "Limitare il traffico di discovery ai segmenti necessari",
+   "Disattivare la scoperta se non serve"
+  ],
+  "references": []
+ },
+ {
+  "port": 32469,
+  "protocol": "tcp/udp",
+  "service": "plex-dlna",
+  "name": "Plex DLNA server",
+  "description": "Porta usata dal server DLNA di Plex, che permette a TV, console e lettori compatibili di trovare e riprodurre i contenuti in rete locale senza app dedicate.",
+  "category": "media-streaming",
+  "risk": "medium",
+  "common_software": [
+   "Plex Media Server",
+   "DLNA"
+  ],
+  "typical_devices": [
+   "nas",
+   "smart-tv"
+  ],
+  "notes": "Il protocollo DLNA non prevede autenticazione: tutti i contenuti sono visibili a tutti i dispositivi della rete locale, compresi quelli IoT e le TV.",
+  "recommendations": [
+   "Disattivare DLNA se non serve",
+   "Separare la rete delle TV e degli IoT dalla rete principale",
+   "Limitare la visibilità dei contenuti"
+  ],
+  "references": []
+ },
+ {
+  "port": 32764,
+  "protocol": "tcp",
+  "service": "router-backdoor",
+  "name": "Backdoor router (32764)",
+  "description": "Porta associata a una backdoor documentata in alcuni router e modem di diversi produttori, secondo rapporti pubblici. Apriva un servizio di gestione non dichiarato nei manuali ufficiali.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "firmware router (varianti)"
+  ],
+  "typical_devices": [
+   "router"
+  ],
+  "notes": "Il servizio non è documentato e può essere usato per accesso remoto non autorizzato. La sua presenza su un router indica un possibile compromissione del firmware, che va verificata.",
+  "recommendations": [
+   "Aggiornare il firmware del router dal produttore",
+   "Verificare se la porta è raggiungibile dall'esterno",
+   "Ripristinare il firmware originale e cambiare le password se il sospetto è fondato"
+  ],
+  "references": []
+ },
+ {
+  "port": 33060,
+  "protocol": "tcp",
+  "service": "mysqlx",
+  "name": "MySQL X Protocol",
+  "description": "Porta del protocollo X di MySQL, usata dai client moderni per connessioni basate su messaggi, documenti JSON e operazioni asincrone. È alternativa alla porta classica 3306.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "MySQL 8.x",
+   "MySQL Shell"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server"
+  ],
+  "notes": "Accesso non autenticato o con account deboli permette la lettura e la modifica dei dati. Un'istanza esposta su Internet va considerata a rischio elevato.",
+  "recommendations": [
+   "Limitare la porta alla rete interna",
+   "Usare utenti con privilegi minimi",
+   "Abilitare TLS per le connessioni"
+  ],
+  "references": []
+ },
+ {
+  "port": 33434,
+  "protocol": "udp",
+  "service": "traceroute",
+  "name": "Traceroute",
+  "description": "Intervallo UDP predefinito usato dal comando traceroute su molti sistemi Unix e Linux, che invia pacchetti con TTL crescente per mappare il percorso verso un host.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "traceroute"
+  ],
+  "typical_devices": [
+   "router",
+   "firewall",
+   "linux-server"
+  ],
+  "notes": "Il traceroute rivela la topologia della rete. I firewall che bloccano questi pacchetti fanno apparire le risposte come asterischi, ma non impediscono la ricognizione.",
+  "recommendations": [
+   "Filtrare il traffico UDP non necessario",
+   "Limitare la diagnostica di rete dall'esterno",
+   "Non esporre le informazioni di topologia"
+  ],
+  "references": []
+ },
+ {
+  "port": 34567,
+  "protocol": "tcp",
+  "service": "xmeye-dvr",
+  "name": "XMEye DVR",
+  "description": "Porta predefinita dei DVR e NVR del produttore XMEye/Xiongmai, usata dall'app mobile e dal protocollo proprietario di gestione remota. È presente in molti apparati economici venduti con marchi diversi.",
+  "category": "iot-camera",
+  "risk": "high",
+  "common_software": [
+   "XMEye",
+   "Xiongmai DVR/NVR"
+  ],
+  "typical_devices": [
+   "ip-camera"
+  ],
+  "notes": "Firmware datato e backdoor documentate in apparati Xiongmai hanno alimentato botnet come Mirai. Questi dispositivi non vanno esposti su Internet senza protezione.",
+  "recommendations": [
+   "Cambiare le credenziali predefinite",
+   "Aggiornare il firmware o sostituire l'apparato",
+   "Disattivare il collegamento cloud P2P se non usato"
+  ],
+  "references": []
+ },
+ {
+  "port": 34962,
+  "protocol": "tcp/udp",
+  "service": "profinet",
+  "name": "PROFINET",
+  "description": "Porta usata da PROFINET, il protocollo industriale di Siemens per la comunicazione in tempo reale tra PLC, sensori e attuatori negli impianti di automazione.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "PROFINET",
+   "TIA Portal"
+  ],
+  "typical_devices": [
+   "iot",
+   "switch"
+  ],
+  "notes": "Il protocollo è nato per reti industriali isolate e ha poca autenticazione nativa. Collegarlo alla rete aziendale senza filtri può esporre il processo produttivo.",
+  "recommendations": [
+   "Isolare la rete di automazione dalla rete aziendale",
+   "Monitorare il traffico industriale",
+   "Limitare l'accesso ai PLC e ai sistemi di ingegneria"
+  ],
+  "references": []
+ },
+ {
+  "port": 35729,
+  "protocol": "tcp",
+  "service": "livereload",
+  "name": "LiveReload",
+  "description": "Porta predefinita di LiveReload, il server che ricarica automaticamente il browser durante lo sviluppo web quando i file cambiano. È usata da molti strumenti di build front-end.",
+  "category": "development",
+  "risk": "low",
+  "common_software": [
+   "LiveReload",
+   "Webpack",
+   "Gulp"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "mac"
+  ],
+  "notes": "Il server di sviluppo non va esposto: su reti condivise può rivelare dettagli della sessione di sviluppo e dei file in modifica.",
+  "recommendations": [
+   "Limitare il server alla macchina di sviluppo",
+   "Non esporre la porta su reti pubbliche",
+   "Chiudere il server quando non serve"
+  ],
+  "references": []
+ },
+ {
+  "port": 37777,
+  "protocol": "tcp",
+  "service": "dahua-dvr",
+  "name": "Dahua DVR / IP camera",
+  "description": "Porta predefinita del protocollo proprietario Dahua per DVR, NVR e telecamere IP, usata dai software di gestione e dalle app mobili per la visualizzazione remota.",
+  "category": "iot-camera",
+  "risk": "high",
+  "common_software": [
+   "Dahua DVR",
+   "Dahua NVR",
+   "Dahua IP camera"
+  ],
+  "typical_devices": [
+   "ip-camera"
+  ],
+  "notes": "Sono state documentate numerose vulnerabilità di autenticazione e di bypass nei dispositivi Dahua, alcune sfruttate da botnet. Aggiornare il firmware è essenziale.",
+  "recommendations": [
+   "Aggiornare il firmware all'ultima versione",
+   "Cambiare le password predefinite",
+   "Segmentare la rete delle telecamere dalla rete principale"
+  ],
+  "references": []
+ },
+ {
+  "port": 40421,
+  "protocol": "tcp",
+  "service": "master-paradise",
+  "name": "Master's Paradise",
+  "description": "Porta associata al trojan Master's Paradise, una backdoor diffusa alla fine degli anni '90 che permetteva il controllo remoto di un PC Windows. È segnalata in diverse liste storiche di porte sospette.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "Master's Paradise"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "Il trojan era diffuso tramite allegati e software crackato. La presenza della porta in ascolto è un indicatore di compromissione da verificare subito.",
+  "recommendations": [
+   "Eseguire una scansione antimalware completa",
+   "Controllare i servizi e le voci di avvio",
+   "Cambiare le credenziali dopo la pulizia"
+  ],
+  "references": []
+ },
+ {
+  "port": 41641,
+  "protocol": "udp",
+  "service": "tailscale",
+  "name": "Tailscale",
+  "description": "Porta UDP usata da Tailscale per stabilire connessioni VPN peer-to-peer cifrate tra dispositivi e reti. Permette di collegare computer, server e smartphone come se fossero sulla stessa rete.",
+  "category": "security-vpn",
+  "risk": "low",
+  "common_software": [
+   "Tailscale"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "mac",
+   "smartphone"
+  ],
+  "notes": "Le connessioni sono cifrate con WireGuard. Il rischio principale riguarda account compromessi e dispositivi non gestiti inclusi nella rete.",
+  "recommendations": [
+   "Usare le ACL di Tailscale per limitare i dispositivi",
+   "Abilitare l'autenticazione a più fattori sul provider di identità",
+   "Rimuovere i dispositivi non più in uso"
+  ],
+  "references": []
+ },
+ {
+  "port": 44818,
+  "protocol": "tcp/udp",
+  "service": "ethernet-ip",
+  "name": "EtherNet/IP (CIP)",
+  "description": "Porta predefinita di EtherNet/IP e del Common Industrial Protocol, usata da PLC Rockwell Automation e Allen-Bradley e da molti dispositivi industriali per messaggistica e controllo.",
+  "category": "other",
+  "risk": "high",
+  "common_software": [
+   "Rockwell Automation",
+   "Allen-Bradley",
+   "CIP"
+  ],
+  "typical_devices": [
+   "iot",
+   "switch"
+  ],
+  "notes": "Il protocollo ha limiti di sicurezza di progettazione è spesso non prevede autenticazione. PLC raggiungibili dalla rete IT possono essere riconfigurati o fermati.",
+  "recommendations": [
+   "Segmentare la zona OT dalla rete IT",
+   "Filtrare il traffico su 44818 con firewall industriali",
+   "Disabilitare i servizi non usati nei PLC"
+  ],
+  "references": []
+ },
+ {
+  "port": 47001,
+  "protocol": "tcp",
+  "service": "winrm-http",
+  "name": "WinRM HTTP API",
+  "description": "Porta assegnata da IANA per l'API HTTP di Windows Remote Management (WinRM), usata per l'esecuzione remota di comandi e script PowerShell sui sistemi Windows.",
+  "category": "windows",
+  "risk": "medium",
+  "common_software": [
+   "WinRM",
+   "PowerShell Remoting"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "WinRM con autenticazione debole o non cifrata può essere abusato per spostarsi lateralmente dopo una compromissione. Va abilitato solo dove serve.",
+  "recommendations": [
+   "Disabilitare WinRM dove non necessario",
+   "Usare HTTPS e autenticazione Kerberos",
+   "Limitare gli account autorizzati ad usare il servizio"
+  ],
+  "references": []
+ },
+ {
+  "port": 47808,
+  "protocol": "udp",
+  "service": "bacnet",
+  "name": "BACnet/IP",
+  "description": "Porta standard del protocollo BACnet (0xBAC0), usato per l'automazione degli edifici: riscaldamento, illuminazione, ventilazione e controllo accessi. È diffuso in uffici, ospedali e scuole.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "BACnet/IP",
+   "Niagara",
+   "Honeywell"
+  ],
+  "typical_devices": [
+   "iot"
+  ],
+  "notes": "Molti dispositivi BACnet non hanno autenticazione né cifratura. L'accesso a un controllore può alterare il funzionamento dell'edificio e dei sistemi di sicurezza collegati.",
+  "recommendations": [
+   "Segmentare la rete BACnet",
+   "Usare BACnet/SC o VPN dove supportato",
+   "Monitorare i comandi inviati ai controllori"
+  ],
+  "references": []
+ },
+ {
+  "port": 49152,
+  "protocol": "tcp",
+  "service": "windows-dynamic",
+  "name": "Porte dinamiche Windows / UPnP",
+  "description": "Inizio dell'intervallo di porte dinamiche (ephemeral) di Windows e dei sistemi moderni, usate per connessioni in uscita e per i servizi RPC assegnati dal sistema. Molti dispositivi UPnP e applicazioni multimediali usano porte in questo intervallo.",
+  "category": "windows",
+  "risk": "low",
+  "common_software": [
+   "Windows RPC",
+   "UPnP",
+   "WebRTC"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "iot",
+   "smart-tv"
+  ],
+  "notes": "Essendo un intervallo dinamico, il numero di porta non identifica un servizio specifico. Per capire quale processo la usa si può eseguire netstat -ano.",
+  "recommendations": [
+   "Identificare il processo con netstat -ano",
+   "Limitare le porte RPC dinamiche con regole firewall",
+   "Disattivare UPnP sul router se non necessario"
+  ],
+  "references": []
+ },
+ {
+  "port": 50000,
+  "protocol": "tcp",
+  "service": "db2-sap",
+  "name": "IBM Db2 / SAP",
+  "description": "Porta predefinita di IBM Db2 per le connessioni client e porta usata da alcune installazioni SAP per servizi HTTP o database. Il valore è molto comune in ambienti aziendali.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "IBM Db2",
+   "SAP"
+  ],
+  "typical_devices": [
+   "database-server"
+  ],
+  "notes": "Accesso non autenticato o con credenziali deboli a database aziendali espone dati sensibili. Molte istanze vengono esposte per errore durante la configurazione.",
+  "recommendations": [
+   "Limitare la porta alla rete applicativa",
+   "Usare TLS e utenti con privilegi minimi",
+   "Verificare le configurazioni di rete dei server SAP e Db2"
+  ],
+  "references": []
+ },
+ {
+  "port": 50010,
+  "protocol": "tcp",
+  "service": "hadoop-datanode",
+  "name": "Hadoop DataNode transfer",
+  "description": "Porta del servizio di trasferimento dati di HDFS DataNode, usata per leggere e scrivere blocchi di dati nel cluster Hadoop.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Apache Hadoop HDFS"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il traffico dati non è cifrato per default. Un DataNode raggiungibile può esporre i blocchi dei file senza passare dal controllo di accesso del NameNode.",
+  "recommendations": [
+   "Limitare la porta alla rete del cluster",
+   "Abilitare la cifratura dei dati in transito",
+   "Applicare autenticazione Kerberos"
+  ],
+  "references": []
+ },
+ {
+  "port": 50030,
+  "protocol": "tcp",
+  "service": "hadoop-jobtracker",
+  "name": "Hadoop JobTracker UI",
+  "description": "Porta dell'interfaccia web di JobTracker in Hadoop 1.x, usata per monitorare i job MapReduce del cluster.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Apache Hadoop 1.x"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "L'interfaccia non richiede autenticazione per default. Nelle versioni successive di Hadoop la funzione è stata sostituita da YARN, quindi il servizio andrebbe dismesso.",
+  "recommendations": [
+   "Verificare la versione di Hadoop in uso",
+   "Limitare l'interfaccia alla rete amministrativa",
+   "Abilitare l'autenticazione"
+  ],
+  "references": []
+ },
+ {
+  "port": 50060,
+  "protocol": "tcp",
+  "service": "hadoop-tasktracker",
+  "name": "Hadoop TaskTracker UI",
+  "description": "Porta dell'interfaccia web di TaskTracker in Hadoop 1.x, che mostra lo stato dei task MapReduce su ciascun nodo del cluster.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Apache Hadoop 1.x"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Interfaccia non autenticata e superata nelle versioni moderne di Hadoop. Se il servizio è attivo, rivela informazioni sul carico e sui job.",
+  "recommendations": [
+   "Dismettere Hadoop 1.x se possibile",
+   "Limitare l'accesso alla rete interna",
+   "Abilitare l'autenticazione"
+  ],
+  "references": []
+ },
+ {
+  "port": 50070,
+  "protocol": "tcp",
+  "service": "hadoop-namenode",
+  "name": "Hadoop NameNode UI",
+  "description": "Porta dell'interfaccia web del NameNode di HDFS, che mostra lo stato del file system, dei DataNode e i metadati del cluster. È spesso una delle prime porte cercate durante le scansioni di Hadoop.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "Apache Hadoop HDFS"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "database-server"
+  ],
+  "notes": "In molte installazioni l'interfaccia non richiede autenticazione e viene esposta per errore su Internet. È stata bersaglio di campagne automatiche di scansione.",
+  "recommendations": [
+   "Limitare la porta alla rete amministrativa",
+   "Abilitare autenticazione Kerberos e HTTPS",
+   "Verificare che l'interfaccia non sia raggiungibile dall'esterno"
+  ],
+  "references": []
+ },
+ {
+  "port": 50075,
+  "protocol": "tcp",
+  "service": "hadoop-datanode-http",
+  "name": "Hadoop DataNode UI",
+  "description": "Porta dell'interfaccia web del DataNode HDFS, usata per ispezionare blocchi, log è stato dei dischi di un nodo del cluster.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Apache Hadoop HDFS"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Un'interfaccia non protetta permette di sfogliare i file del nodo e di leggerne i log, con informazioni utili a un attaccante.",
+  "recommendations": [
+   "Limitare l'interfaccia alla rete del cluster",
+   "Abilitare l'autenticazione",
+   "Disattivare l'interfaccia se non necessaria"
+  ],
+  "references": []
+ },
+ {
+  "port": 50090,
+  "protocol": "tcp",
+  "service": "hadoop-secondary-namenode",
+  "name": "Hadoop Secondary NameNode UI",
+  "description": "Porta dell'interfaccia web del Secondary NameNode di HDFS, che esegue il checkpoint dei metadati del file system.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "Apache Hadoop HDFS"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "I metadati esposti rivelano la struttura dei dati e dei percorsi. Il servizio va limitato alla rete del cluster come gli altri componenti HDFS.",
+  "recommendations": [
+   "Limitare l'accesso alla rete amministrativa",
+   "Abilitare l'autenticazione",
+   "Monitorare gli accessi all'interfaccia"
+  ],
+  "references": []
+ },
+ {
+  "port": 51413,
+  "protocol": "tcp/udp",
+  "service": "transmission",
+  "name": "Transmission BitTorrent",
+  "description": "Porta predefinita del client BitTorrent Transmission, usata per ricevere connessioni peer in ingresso su TCP e UDP durante il download e l'upload dei torrent.",
+  "category": "file-transfer",
+  "risk": "medium",
+  "common_software": [
+   "Transmission",
+   "qBittorrent"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas",
+   "windows-pc",
+   "mac"
+  ],
+  "notes": "Il traffico torrent può essere osservato dal provider e può veicolare contenuti illegali o malware. L'interfaccia web di Transmission va protetta da password.",
+  "recommendations": [
+   "Impostare una password sull'interfaccia web",
+   "Usare una VPN per il traffico torrent",
+   "Scaricare solo da fonti verificate"
+  ],
+  "references": []
+ },
+ {
+  "port": 51820,
+  "protocol": "udp",
+  "service": "wireguard",
+  "name": "WireGuard",
+  "description": "Porta UDP predefinita di WireGuard, protocollo VPN moderno e leggero che usa la crittografia a chiavi pubbliche. È molto usato su router, firewall e server Linux.",
+  "category": "security-vpn",
+  "risk": "low",
+  "common_software": [
+   "WireGuard",
+   "pfSense",
+   "OPNsense"
+  ],
+  "typical_devices": [
+   "router",
+   "firewall",
+   "linux-server"
+  ],
+  "notes": "WireGuard non risponde a pacchetti non autenticati, quindi è difficile da scansionare. La sicurezza dipende dalla protezione delle chiavi private.",
+  "recommendations": [
+   "Proteggere le chiavi private dei peer",
+   "Limitare AllowedIPs al minimo necessario",
+   "Mantenere il kernel e i driver aggiornati"
+  ],
+  "references": []
+ },
+ {
+  "port": 54320,
+  "protocol": "tcp",
+  "service": "bo2k-variant",
+  "name": "Back Orifice 2000 (variante)",
+  "description": "Porta associata a varianti di Back Orifice 2000 (BO2K), la versione successiva del trojan Back Orifice con funzioni estese di controllo remoto. È usata come porta alternativa a 54321.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "Back Orifice 2000 (varianti)"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "BO2K, diffuso nei primi anni 2000, consentiva il controllo completo del sistema e la raccolta di dati. La presenza della porta in ascolto indica una compromissione.",
+  "recommendations": [
+   "Eseguire una scansione antimalware completa",
+   "Verificare processi e servizi con connessioni in ingresso",
+   "Reinstallare il sistema se la compromissione è confermata"
+  ],
+  "references": []
+ },
+ {
+  "port": 54321,
+  "protocol": "tcp",
+  "service": "bo2k",
+  "name": "Back Orifice 2000",
+  "description": "Porta predefinita di Back Orifice 2000 (BO2K), il trojan di controllo remoto con interfaccia grafica e plugin per funzioni avanzate. È una delle porte di malware più note nelle liste di scansione.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "Back Orifice 2000"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "BO2K permetteva di gestire file, registro, processi e schermo della vittima. Un servizio su questa porta va considerato un indicatore di compromissione.",
+  "recommendations": [
+   "Isolare il computer dalla rete",
+   "Eseguire una scansione antimalware completa da un supporto sicuro",
+   "Cambiare le password dopo la pulizia"
+  ],
+  "references": []
+ },
+ {
+  "port": 55443,
+  "protocol": "tcp",
+  "service": "unassigned-55443",
+  "name": "Porta 55443 (non standard)",
+  "description": "Porta che non risulta assegnata a un servizio standard nei registri IANA. Può essere usata da applicazioni proprietarie o di terze parti, quindi il servizio in ascolto va identificato prima di valutarne la sicurezza.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "non identificato"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "iot"
+  ],
+  "notes": "Nessun servizio riconosciuto è associato a questa porta per default. Se appare inattesa, va verificato con netstat o lsof quale processo la usa e se il file è firmato.",
+  "recommendations": [
+   "Identificare il processo che la usa",
+   "Verificare la firma digitale del programma",
+   "Bloccarla se il servizio non è atteso"
+  ],
+  "references": []
+ },
+ {
+  "port": 57621,
+  "protocol": "tcp",
+  "service": "spotify-connect",
+  "name": "Spotify Connect",
+  "description": "Porta usata dal protocollo Spotify Connect, che permette di controllare la riproduzione da un'app verso dispositivi come speaker e TV in rete locale.",
+  "category": "media-streaming",
+  "risk": "low",
+  "common_software": [
+   "Spotify Connect"
+  ],
+  "typical_devices": [
+   "smart-tv",
+   "smartphone",
+   "iot"
+  ],
+  "notes": "Il servizio risponde in rete locale e può rivelare la presenza dei dispositivi. Il rischio è basso se la rete domestica è privata.",
+  "recommendations": [
+   "Usare la rete domestica con password robusta",
+   "Separare i dispositivi IoT se possibile"
+  ],
+  "references": []
+ },
+ {
+  "port": 61613,
+  "protocol": "tcp",
+  "service": "activemq-stomp",
+  "name": "ActiveMQ STOMP",
+  "description": "Porta predefinita di Apache ActiveMQ per il protocollo STOMP, usato da client leggeri, anche nel browser, per inviare e ricevere messaggi dal broker.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "Apache ActiveMQ"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "ActiveMQ ha avuto in passato vulnerabilità gravi, incluse esecuzioni di codice remote. Il broker va mantenuto aggiornato e non esposto su Internet.",
+  "recommendations": [
+   "Aggiornare ActiveMQ alla versione più recente",
+   "Abilitare l'autenticazione e TLS",
+   "Limitare la porta alla rete applicativa"
+  ],
+  "references": []
+ },
+ {
+  "port": 61616,
+  "protocol": "tcp",
+  "service": "activemq-openwire",
+  "name": "ActiveMQ OpenWire",
+  "description": "Porta predefinita di Apache ActiveMQ per il protocollo OpenWire, il più usato dai client Java per comunicare con il broker di messaggi.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "Apache ActiveMQ",
+   "Apache ActiveMQ Artemis"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "La vulnerabilità CVE-2023-46604 permetteva l'esecuzione di codice remota tramite deserializzazione OpenWire nelle versioni non aggiornate. Un'istanza datata e raggiungibile va considerata a rischio elevato.",
+  "recommendations": [
+   "Aggiornare subito ActiveMQ alla versione corretta",
+   "Limitare l'accesso alla porta alla rete interna",
+   "Verificare la versione in uso e i log di accesso"
+  ],
+  "references": []
+ },
+ {
+  "port": 62078,
+  "protocol": "tcp",
+  "service": "lockdownd",
+  "name": "iPhone sync (lockdownd)",
+  "description": "Porta del demone lockdownd di iOS e macOS, che gestisce la sincronizzazione e la comunicazione con iTunes, Finder e gli strumenti di sviluppo quando l'iPhone è collegato o associato in rete Wi-Fi.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "iTunes",
+   "Finder",
+   "Xcode"
+  ],
+  "typical_devices": [
+   "smartphone",
+   "windows-pc",
+   "mac"
+  ],
+  "notes": "Il servizio resta attivo in rete Wi-Fi per la sincronizzazione. È protetto dall'associazione con il computer (pairing), ma una coppia valida permette l'accesso a una parte dei dati del dispositivo.",
+  "recommendations": [
+   "Accettare il pairing solo con computer personali",
+   "Disattivare la sincronizzazione Wi-Fi se non usata",
+   "Mantenere iOS e i software di sincronizzazione aggiornati"
+  ],
+  "references": []
+ },
+ {
+  "port": 64738,
+  "protocol": "tcp/udp",
+  "service": "mumble",
+  "name": "Mumble",
+  "description": "Porta predefinita del server Mumble, applicazione di chat vocale a bassa latenza usata da gruppi di gioco e comunità. Usa TCP per il controllo e UDP per l'audio.",
+  "category": "messaging",
+  "risk": "low",
+  "common_software": [
+   "Mumble",
+   "Murmur"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "I server pubblici sono oggetto di attacchi DDoS e di tentativi di accesso alle password dei canali. Impostare una password di server e le ACL riduce il rischio.",
+  "recommendations": [
+   "Impostare una password di server",
+   "Configurare ACL e permessi per i canali",
+   "Mantenere Murmur aggiornato"
+  ],
+  "references": []
+ },
+ {
+  "port": 65000,
+  "protocol": "tcp",
+  "service": "unofficial-trojan",
+  "name": "Porta trojan storica (65000)",
+  "description": "Porta indicata in alcune liste storiche di porte sospette come associata a trojan amatoriali degli anni '90 e 2000, tra cui il trojan Devil. Non è un servizio ufficiale e la sua apertura su un PC va considerata sospetta.",
+  "category": "malware",
+  "risk": "critical",
+  "common_software": [
+   "Devil (trojan)",
+   "backdoor amatoriali"
+  ],
+  "typical_devices": [
+   "windows-pc"
+  ],
+  "notes": "Le informazioni su questa porta sono frammentarie e possono essere usate anche da applicazioni legittime. La verifica va fatta sempre sul processo in ascolto, non sul numero di porta.",
+  "recommendations": [
+   "Verificare il processo associato alla porta con netstat -ano",
+   "Eseguire una scansione antimalware completa",
+   "Bloccare la porta in ingresso se non riconosciuta"
+  ],
+  "references": []
+ }
+]

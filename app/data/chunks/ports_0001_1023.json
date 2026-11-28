@@ -1,0 +1,3382 @@
+[
+ {
+  "port": 1,
+  "protocol": "tcp",
+  "service": "tcpmux",
+  "name": "TCP Port Service Multiplexer",
+  "description": "TCPMUX consente di instradare più servizi tramite una singola porta TCP fissa, inoltrando la connessione in base a un nome testuale inviato dal client. Il protocollo, definito nella RFC 1078, non e praticamente più utilizzato nelle reti moderne. La presenza di una porta 1 in ascolto indica quasi sempre software legacy o una configurazione obsoleta.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "SGI IRIX (legacy)",
+   "Implementazioni storiche BSD"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "Servizio obsoleto, raramente documentato e con superficie di attacco poco testata. Va trattato come un servizio da disattivare: se compare in una scansione indica un software non aggiornato o dimenticato.",
+  "recommendations": [
+   "Disattivare il servizio se non esplicitamente richiesto.",
+   "Bloccare la porta 1 sul firewall perimetrale e su quello interno.",
+   "Verificare con un inventario dei servizi in ascolto (ss -tlnp o netstat -ano) quale processo la utilizza."
+  ],
+  "references": [
+   "RFC 1078"
+  ]
+ },
+ {
+  "port": 5,
+  "protocol": "tcp",
+  "service": "rje",
+  "name": "Remote Job Entry",
+  "description": "RJE era un protocollo storico per l'invio di job batch a un calcolatore remoto, tipico dei mainframe e dei sistemi Unix degli anni Settanta e Ottanta. Su sistemi moderni non ha alcun uso legittimo. La presenza della porta 5 aperta suggerisce un servizio dimenticato o un sistema molto datato.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "Sistemi Unix storici",
+   "Mainframe legacy"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Protocollo privo di autenticazione robusta e di cifratura. Non dovrebbe mai essere esposto in rete; la sua presenza va considerata un indicatore di asset non gestito.",
+  "recommendations": [
+   "Disattivare il servizio e rimuovere eventuali pacchetti legacy.",
+   "Verificare quale processo ascolta sulla porta 5 e perché sia attivo.",
+   "Bloccare la porta dal firewall perimetrale."
+  ],
+  "references": []
+ },
+ {
+  "port": 7,
+  "protocol": "tcp/udp",
+  "service": "echo",
+  "name": "Echo Protocol",
+  "description": "Il servizio Echo, definito nella RFC 862, restituisce al mittente esattamente i dati ricevuti. Viene tradizionalmente usato per test di connettività e di integrità della rete. Su UDP è stato sfruttato in modo massiccio per attacchi di riflessione e amplificazione.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "inetd/xinetd (legacy)",
+   "Windows Simple TCP/IP Services (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "router"
+  ],
+  "notes": "Il servizio Echo UDP può essere combinato con chargen o con indirizzi sorgente falsificati per generare un loop di riflessione (attacco Fraggle e simili). Non dovrebbe essere mai esposto su Internet.",
+  "recommendations": [
+   "Disattivare i servizi echo, chargen e daytime tramite inetd o systemd.",
+   "Filtrare le porte UDP 7 in ingresso sul perimetro.",
+   "Applicare il BCP 38 (filtraggio dell'indirizzo sorgente) per limitare lo spoofing."
+  ],
+  "references": [
+   "RFC 862"
+  ]
+ },
+ {
+  "port": 9,
+  "protocol": "tcp/udp",
+  "service": "discard",
+  "name": "Discard Protocol",
+  "description": "Il servizio Discard, definito nella RFC 863, scarta silenziosamente tutti i dati ricevuti senza produrre alcuna risposta. È stato usato per test di throughput e per il debug della rete. Oggi e quasi sempre disabilitato.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "inetd/xinetd (legacy)",
+   "Windows Simple TCP/IP Services (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Di per se e innocuo, ma la sua presenza indica che i servizi di test storici sono ancora attivi. Con un intervento di pulizia della configurazione si riduce la superficie esposta.",
+  "recommendations": [
+   "Disattivare il servizio discard se non richiesto.",
+   "Limitare l'esposizione dei servizi di test al solo segmento di gestione."
+  ],
+  "references": [
+   "RFC 863"
+  ]
+ },
+ {
+  "port": 11,
+  "protocol": "tcp",
+  "service": "systat",
+  "name": "Active Users (systat)",
+  "description": "Il servizio systat restituiva l'elenco dei processi e degli utenti attivi sul sistema, usato per diagnostica nei sistemi Unix BSD storici. Non è definito in un RFC moderno e non ha utilizzi legittimi odierni. Su alcune implementazioni divulga informazioni dettagliate sul sistema.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "BSD Unix (legacy)",
+   "inetd (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il servizio può esporre nomi utente, processi e carico di sistema, facilitando la ricognizione di un attaccante. Va disattivato su qualsiasi host connesso alla rete.",
+  "recommendations": [
+   "Disabilitare systat in /etc/inetd.conf o nelle unità systemd corrispondenti.",
+   "Bloccare la porta 11 sul firewall."
+  ],
+  "references": []
+ },
+ {
+  "port": 13,
+  "protocol": "tcp/udp",
+  "service": "daytime",
+  "name": "Daytime Protocol",
+  "description": "Il servizio Daytime, definito nella RFC 867, restituisce data e ora correnti del sistema in formato testuale. Era usato per verifiche di sincronizzazione manuale. Oggi ha un valore quasi nullo e viene disattivato per default nelle distribuzioni moderne.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "inetd/xinetd (legacy)",
+   "Windows Simple TCP/IP Services (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "router"
+  ],
+  "notes": "Il rischio principale deriva dalla divulgazione dell'orario di sistema e dalla possibilità di usarlo come vettore di amplificazione su UDP. Va disattivato insieme agli altri servizi di test.",
+  "recommendations": [
+   "Disattivare daytime su TCP e UDP.",
+   "Usare NTP per la sincronizzazione dell'orario invece di servizi di test."
+  ],
+  "references": [
+   "RFC 867"
+  ]
+ },
+ {
+  "port": 17,
+  "protocol": "tcp/udp",
+  "service": "qotd",
+  "name": "Quote of the Day",
+  "description": "Il servizio QOTD, definito nella RFC 865, invia una citazione casuale al client che si connette. È un servizio dimostrativo storico, oggi privo di utilizzo pratico. Su UDP è stato utilizzato come vettore di amplificazione negli attacchi DDoS.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "inetd/xinetd (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "La risposta UDP può essere molto più grande della richiesta, rendendo il servizio utile per attacchi di amplificazione riflessi. Non dovrebbe essere raggiungibile da Internet.",
+  "recommendations": [
+   "Disattivare il servizio QOTD su UDP e TCP.",
+   "Applicare il filtraggio in uscita per impedire spoofing degli indirizzi sorgente."
+  ],
+  "references": [
+   "RFC 865"
+  ]
+ },
+ {
+  "port": 19,
+  "protocol": "tcp/udp",
+  "service": "chargen",
+  "name": "Character Generator",
+  "description": "Il servizio Chargen, definito nella RFC 864, genera un flusso continuo di caratteri ASCII verso il client connesso. Era usato per test di rete e di terminali. Oggi è un vettore classico di attacchi di amplificazione e di esaurimento delle risorse.",
+  "category": "other",
+  "risk": "high",
+  "common_software": [
+   "inetd/xinetd (legacy)",
+   "Windows Simple TCP/IP Services (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "router"
+  ],
+  "notes": "Chargen UDP è stato uno dei principali vettori di attacchi DDoS di riflessione e amplificazione, combinabili con indirizzi sorgente falsificati. Il servizio e rimasto spesso attivo per dimenticanza su apparati vecchi.",
+  "recommendations": [
+   "Disattivare chargen su TCP e UDP su ogni host.",
+   "Filtrare la porta 19 UDP in ingresso e in uscita sul perimetro.",
+   "Verificare periodicamente con una scansione esterna che la porta non risponda."
+  ],
+  "references": [
+   "RFC 864"
+  ]
+ },
+ {
+  "port": 20,
+  "protocol": "tcp",
+  "service": "ftp-data",
+  "name": "File Transfer Protocol (data)",
+  "description": "La porta 20 e il canale dati di FTP in modalità attiva, attraverso il quale il server invia i file al client. Il trasferimento avviene in chiaro, quindi contenuti e credenziali sono leggibili da chiunque possa osservare il traffico. In modalità passiva il canale dati usa invece una porta alta negoziata dal server.",
+  "category": "file-transfer",
+  "risk": "high",
+  "common_software": [
+   "vsftpd",
+   "ProFTPD",
+   "FileZilla Server",
+   "Microsoft IIS FTP"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "nas",
+   "web-server"
+  ],
+  "notes": "Il traffico FTP non e cifrato e il canale dati in modalità attiva può essere abusato per il port bounce e per attacchi di scansione indiretta. Va sostituito con SFTP o FTPS.",
+  "recommendations": [
+   "Migrare i trasferimenti verso SFTP (porta 22) o FTPS (porta 990).",
+   "Se FTP e indispensabile, usare solo la modalità passiva con un range di porte limitato.",
+   "Bloccare la porta 20 dalle reti non attendibili."
+  ],
+  "references": [
+   "RFC 959",
+   "RFC 2228"
+  ]
+ },
+ {
+  "port": 21,
+  "protocol": "tcp",
+  "service": "ftp",
+  "name": "File Transfer Protocol (control)",
+  "description": "FTP, definito nella RFC 959, e il protocollo storico di trasferimento file tra client e server, con canale di controllo sulla porta 21. Le credenziali e i dati viaggiano in chiaro salvo l'uso di FTPS. È tra i servizi più frequentemente oggetto di attacchi a forza bruta e di backdoor introdotte nel codice.",
+  "category": "file-transfer",
+  "risk": "high",
+  "common_software": [
+   "vsftpd",
+   "ProFTPD",
+   "FileZilla Server",
+   "Pure-FTPd",
+   "Microsoft IIS FTP"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "nas",
+   "web-server",
+   "router"
+  ],
+  "notes": "Vulnerabilità note includono la backdoor introdotta nel codice di vsftpd 2.3.4 (CVE-2011-2523) e la esecuzione di comandi in ProFTPD tramite il modulo mod_copy (CVE-2015-3306). Le credenziali in chiaro sono facilmente catturabili su reti condivise.",
+  "recommendations": [
+   "Sostituire FTP con SFTP o FTPS con TLS obbligatorio.",
+   "Disabilitare l'accesso anonimo e limitare gli utenti con chroot.",
+   "Applicare regole di blocco su Fail2ban o equivalenti contro la forza bruta.",
+   "Mantenere il server aggiornato rispetto alle CVE pubblicate."
+  ],
+  "references": [
+   "RFC 959",
+   "RFC 4217",
+   "RFC 2228"
+  ]
+ },
+ {
+  "port": 22,
+  "protocol": "tcp",
+  "service": "ssh",
+  "name": "Secure Shell",
+  "description": "SSH fornisce accesso remoto cifrato, esecuzione di comandi e trasferimento sicuro di file (SFTP/SCP) su una connessione autenticata. Il protocollo è definito in un insieme di RFC che coprono trasporto, autenticazione e canali. È il servizio di amministrazione remota più diffuso su server Linux, apparati di rete e NAS.",
+  "category": "remote-access",
+  "risk": "medium",
+  "common_software": [
+   "OpenSSH",
+   "Dropbear",
+   "libssh",
+   "Cisco IOS SSH",
+   "Windows OpenSSH"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "router",
+   "nas",
+   "switch",
+   "firewall",
+   "mac",
+   "web-server",
+   "database-server"
+  ],
+  "notes": "Attacchi tipici sono la forza bruta su password, il riuso di chiavi compromesse e lo sfruttamento di versioni vulnerabili di OpenSSH come la race condition regreSSHion (CVE-2024-6387) nei server glibc-based. Anche CVE-2023-38408 riguarda l'agente ssh inoltrato tramite una libreria PKCS#11 non sicura.",
+  "recommendations": [
+   "Disabilitare l'autenticazione tramite password e usare solo chiavi Ed25519 o ECDSA.",
+   "Impostare PermitRootLogin no e limitare l'accesso con AllowUsers o AllowGroups.",
+   "Usare fail2ban o rate limiting, e considerare il port knocking o l'accesso solo da VPN.",
+   "Mantenere OpenSSH aggiornato e disabilitare i protocolli legacy."
+  ],
+  "references": [
+   "RFC 4251",
+   "RFC 4252",
+   "RFC 4253",
+   "RFC 4254"
+  ]
+ },
+ {
+  "port": 23,
+  "protocol": "tcp",
+  "service": "telnet",
+  "name": "Telnet",
+  "description": "Telnet, definito nella RFC 854, fornisce un terminale remoto testuale senza cifratura. Tutte le credenziali e i comandi viaggiano in chiaro e possono essere intercettati da chiunque abbia accesso al percorso di rete. Oggi e sostituito quasi ovunque da SSH.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "Telnet server Linux (inetd)",
+   "Windows Telnet Server (legacy)",
+   "Cisco IOS",
+   "Apparati IoT embedded"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "iot",
+   "ip-camera",
+   "printer",
+   "linux-server",
+   "firewall"
+  ],
+  "notes": "Il botnet Mirai (2016) si e diffuso sfruttando credenziali di default su telnet di telecamere IP e router, generando attacchi DDoS di portata record. La cifratura assente rende il servizio critico in ogni contesto non isolato.",
+  "recommendations": [
+   "Disabilitare telnet e usare SSH con chiavi pubbliche.",
+   "Se un apparato supporta solo telnet, isolarlo in una VLAN di gestione dedicata.",
+   "Cambiare le credenziali di default e applicare ACL che consentano l'accesso solo da host amministrativi."
+  ],
+  "references": [
+   "RFC 854",
+   "RFC 855"
+  ]
+ },
+ {
+  "port": 25,
+  "protocol": "tcp",
+  "service": "smtp",
+  "name": "Simple Mail Transfer Protocol",
+  "description": "SMTP è il protocollo standard per il trasferimento di posta elettronica tra server e per la consegna dal client al server di uscita. Sulla porta 25 avviene il relay tra server MTA e ha tipicamente la protezione STARTTLS opzionale. Un server mal configurato può diventare un open relay utilizzato per lo spam.",
+  "category": "email",
+  "risk": "medium",
+  "common_software": [
+   "Postfix",
+   "Exim",
+   "Microsoft Exchange",
+   "Sendmail",
+   "OpenSMTPD"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Vulnerabilità come l'iniezione di comandi STARTTLS (CVE-2011-0411) e la esecuzione remota in OpenSMTPD (CVE-2020-7247) hanno interessato server diffusi. Un relay aperto espone il dominio a blacklisting e spoofing.",
+  "recommendations": [
+   "Impostare restrizioni di relay che consentano l'inoltro solo ai client autenticati o alla propria rete.",
+   "Forzare STARTTLS e usare certificati validi, ed eventualmente MTA-STS.",
+   "Configurare SPF, DKIM e DMARC per ridurre lo spoofing del dominio.",
+   "Limitare il numero di connessioni per IP e applicare rate limiting."
+  ],
+  "references": [
+   "RFC 5321",
+   "RFC 3207",
+   "RFC 6409"
+  ]
+ },
+ {
+  "port": 37,
+  "protocol": "tcp/udp",
+  "service": "time",
+  "name": "Time Protocol",
+  "description": "Il servizio Time, definito nella RFC 868, restituisce l'ora del sistema come numero binario di secondi dal 1900. Era usato prima dell'adozione di NTP per la sincronizzazione degli orologi. Oggi è considerato obsoleto è spesso disattivato.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "inetd/xinetd (legacy)",
+   "Windows Simple TCP/IP Services (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "router"
+  ],
+  "notes": "Il rischio e limitato alla divulgazione dell'ora di sistema, utile per fingerprinting e per analisi di drift. Non va usato per la sincronizzazione, dove NTP e l'unico standard raccomandato.",
+  "recommendations": [
+   "Disattivare il servizio time e usare NTP con autenticazione.",
+   "Bloccare la porta 37 dal perimetro."
+  ],
+  "references": [
+   "RFC 868"
+  ]
+ },
+ {
+  "port": 39,
+  "protocol": "tcp/udp",
+  "service": "rlp",
+  "name": "Resource Location Protocol",
+  "description": "Il Resource Location Protocol, usato in ambienti Unix storici, serviva a localizzare risorse di rete come stampanti e servizi. Non e mai stato largamente adottato e non ha un uso legittimo nelle reti attuali. La sua presenza indica un software molto datato.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "Sistemi Unix storici"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Protocollo legacy senza requisiti di sicurezza moderni. Va disattivato in quanto supporta la ricognizione della rete.",
+  "recommendations": [
+   "Disattivare il servizio rlp.",
+   "Rimuovere eventuali pacchetti server dimenticati."
+  ],
+  "references": []
+ },
+ {
+  "port": 42,
+  "protocol": "tcp/udp",
+  "service": "nameserver",
+  "name": "Host Name Server (WINS)",
+  "description": "Sulla porta 42 Microsoft implementa la replica dei database WINS tra server WINS, usati per la risoluzione dei nomi NetBIOS in reti Windows legacy. Il servizio è ormai superato da DNS e Active Directory. La sua presenza indica un server WINS ancora in funzione.",
+  "category": "name-resolution",
+  "risk": "medium",
+  "common_software": [
+   "Microsoft Windows Server WINS"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "WINS non prevede autenticazione forte e può essere sfruttato per lo spoofing dei nomi NetBIOS e per la manipolazione del traffico. Va dismesso in favore di DNS.",
+  "recommendations": [
+   "Dismettere il server WINS e migrare la risoluzione dei nomi verso DNS.",
+   "Limitare la replica WINS ai soli server autorizzati.",
+   "Monitorare richieste di risoluzione NetBIOS anomale."
+  ],
+  "references": []
+ },
+ {
+  "port": 43,
+  "protocol": "tcp",
+  "service": "whois",
+  "name": "WHOIS",
+  "description": "WHOIS, definito nella RFC 3912, consente di interrogare database di registrazione per conoscere proprietario, date e contatti di domini e blocchi IP. Le risposte sono in testo semplice è spesso limitate da rate limit. Il protocollo e progressivamente sostituito da RDAP.",
+  "category": "name-resolution",
+  "risk": "low",
+  "common_software": [
+   "whois (Unix)",
+   "Sysinternals Whois",
+   "Server WHOIS RIPE e ARIN"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Il servizio di per se non è un rischio per il server che lo ospita, ma le risposte possono esporre dati personali dei titolari. Gli abusi riguardano la raccolta massiva di dati per phishing e scansione.",
+  "recommendations": [
+   "Limitare le interrogazioni massive tramite rate limit lato server.",
+   "Preferire RDAP su HTTPS per interrogazioni automatizzate.",
+   "Non esporre server WHOIS privati su Internet senza restrizioni."
+  ],
+  "references": [
+   "RFC 3912",
+   "RFC 7480"
+  ]
+ },
+ {
+  "port": 49,
+  "protocol": "tcp/udp",
+  "service": "tacacs",
+  "name": "TACACS+ (Terminal Access Controller Access Control System)",
+  "description": "TACACS+ e un protocollo di autenticazione, autorizzazione e accounting (AAA) per apparati di rete, sviluppato da Cisco e poi standardizzato come protocollo indipendente. Gestisce il login amministrativo su router e switch con controllo centralizzato dei comandi. La porta 49 trasporta il traffico TACACS+ di default.",
+  "category": "security-vpn",
+  "risk": "high",
+  "common_software": [
+   "Cisco ACS",
+   "Cisco ISE",
+   "TACACS+ server open source (tac_plus)",
+   "Juniper",
+   "Aruba ClearPass"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "firewall",
+   "linux-server"
+  ],
+  "notes": "Il corpo dei pacchetti e offuscato con uno schema basato su MD5 che non garantisce riservatezza moderna, e la chiave condivisa è spesso debole. Il protocollo originale non prevede cifratura TLS.",
+  "recommendations": [
+   "Usare TACACS+ over TLS (RFC 9105) quando supportato dall'apparato.",
+   "Impostare chiavi condivise lunghe e casuali, diverse per ogni apparato.",
+   "Limitare l'accesso alla porta 49 alle sole sorgenti di gestione."
+  ],
+  "references": [
+   "RFC 8907",
+   "RFC 9105"
+  ]
+ },
+ {
+  "port": 53,
+  "protocol": "tcp/udp",
+  "service": "domain",
+  "name": "Domain Name System (DNS)",
+  "description": "DNS è il sistema di risoluzione dei nomi che traduce nomi di dominio in indirizzi IP e viceversa. Usa UDP per le query standard e TCP per i trasferimenti di zona e le risposte di grandi dimensioni. Un server DNS può essere autoritativo, ricorsivo o entrambi.",
+  "category": "name-resolution",
+  "risk": "medium",
+  "common_software": [
+   "BIND",
+   "Unbound",
+   "Knot DNS",
+   "PowerDNS",
+   "dnsmasq",
+   "Microsoft DNS Server"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "router",
+   "nas",
+   "web-server"
+  ],
+  "notes": "Attacchi noti includono l'avvelenamento della cache (Kaminsky, CVE-2008-1447), l'amplificazione DNS per DDoS, i trasferimenti di zona AXFR non autorizzati e la vulnerabilità SIGRed in Windows DNS (CVE-2020-1350). Un resolver aperto su Internet va considerato un rischio.",
+  "recommendations": [
+   "Limitare la ricorsione solo alle reti interne e disabilitarla sui server autoritativi.",
+   "Abilitare DNSSEC per la validazione e la firma delle zone.",
+   "Restringere AXFR agli IP secondari autorizzati.",
+   "Mantenere il software DNS aggiornato e monitorare le query anomale."
+  ],
+  "references": [
+   "RFC 1034",
+   "RFC 1035",
+   "RFC 7766",
+   "RFC 4033"
+  ]
+ },
+ {
+  "port": 66,
+  "protocol": "tcp",
+  "service": "sql*net",
+  "name": "Oracle SQL*Net (porta storica)",
+  "description": "La porta 66 è registrata per il protocollo Oracle SQL*Net, il livello di rete usato dai client per comunicare con i database Oracle. Il listener predefinito di Oracle opera oggi sulla porta 1521, mentre la 66 compare in configurazioni legacy. Il traffico applicativo è protetto solo se la cifratura Oracle o TLS sono abilitate.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "Oracle Database",
+   "Oracle Net Listener",
+   "Oracle Net Services"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Il listener Oracle è bersaglio di attacchi di TNS Poisoning (CVE-2012-1675) e di forza bruta sugli account predefiniti. Un listener esposto senza restrizioni consente la ricognizione dell'istanza e la raccolta di informazioni di versione.",
+  "recommendations": [
+   "Limitare il listener alla rete applicativa tramite regole di firewall e Valid Node Checking.",
+   "Abilitare la cifratura nativa Oracle o TLS per le connessioni client.",
+   "Cambiare le password degli account predefiniti e applicare le patch critiche Oracle."
+  ],
+  "references": []
+ },
+ {
+  "port": 67,
+  "protocol": "udp",
+  "service": "bootps",
+  "name": "Bootstrap Protocol Server (DHCP server)",
+  "description": "Sulla porta 67 risiede il server DHCP che assegna automaticamente indirizzi IP, gateway e server DNS ai client. Il protocollo è definito nella RFC 2131 e usa broadcast UDP per le richieste iniziali. Su router e firewall la presenza di questa porta indica che il dispositivo offre un servizio di assegnazione indirizzi.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "ISC DHCP",
+   "dnsmasq",
+   "Windows DHCP Server",
+   "Kea DHCP"
+  ],
+  "typical_devices": [
+   "router",
+   "firewall",
+   "windows-pc",
+   "linux-server",
+   "nas"
+  ],
+  "notes": "Un server DHCP non autorizzato (rogue DHCP) può reindirizzare il traffico dei client, e lo starvation attack può esaurire il pool di indirizzi. Le contromisure principali sono il DHCP snooping sugli switch e la protezione della configurazione.",
+  "recommendations": [
+   "Abilitare DHCP snooping e Dynamic ARP Inspection sugli switch.",
+   "Autorizzare nel directory solo i server DHCP legittimi (Windows DHCP Authorization).",
+   "Monitorare i log di assegnazione e alzare allarmi su nuovi server offerenti."
+  ],
+  "references": [
+   "RFC 2131",
+   "RFC 2132"
+  ]
+ },
+ {
+  "port": 68,
+  "protocol": "udp",
+  "service": "bootpc",
+  "name": "Bootstrap Protocol Client (DHCP client)",
+  "description": "La porta 68 è la porta sorgente standard dei client DHCP che ricevono le risposte di configurazione. Il traffico è definito dalla RFC 2131 e si basa su messaggi broadcast UDP. Su un host normale la porta compare solo durante la richiesta di indirizzo.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "dhclient (ISC)",
+   "systemd-networkd",
+   "Windows DHCP Client"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "mac",
+   "smartphone",
+   "iot"
+  ],
+  "notes": "Di per se e innocuo. Il rischio nasce dalla possibilità di spoofing di risposte DHCP da parte di un server non autorizzato sulla stessa rete locale.",
+  "recommendations": [
+   "Abilitare DHCP snooping sugli switch per filtrare le risposte non provenienti da porte fidate.",
+   "Usare reti segmentate per evitare che client non fidati ricevano configurazioni false."
+  ],
+  "references": [
+   "RFC 2131"
+  ]
+ },
+ {
+  "port": 69,
+  "protocol": "udp",
+  "service": "tftp",
+  "name": "Trivial File Transfer Protocol",
+  "description": "TFTP, definito nella RFC 1350, e un protocollo di trasferimento file semplificato basato su UDP senza autenticazione. È usato per l'avvio di rete (PXE), per il caricamento di firmware su router e telefoni IP e per il backup di configurazioni. La sua semplicità lo rende poco adatto a qualsiasi uso non isolato.",
+  "category": "file-transfer",
+  "risk": "high",
+  "common_software": [
+   "tftpd-hpa",
+   "atftpd",
+   "Cisco IOS TFTP",
+   "dnsmasq (TFTP integrato)",
+   "Windows Deployment Services"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "printer",
+   "voip-phone",
+   "iot",
+   "linux-server",
+   "ip-camera"
+  ],
+  "notes": "Non esistono meccanismi di autenticazione ne di cifratura, e il protocollo è spesso configurato con directory accessibili in lettura e scrittura. Un attaccante in rete può leggere configurazioni contenenti credenziali o caricare firmware modificati.",
+  "recommendations": [
+   "Limitare TFTP alle sole reti di boot o di gestione tramite ACL.",
+   "Servire file in sola lettura e con una directory radice dedicata.",
+   "Sostituire TFTP con SFTP o HTTPS quando il dispositivo lo supporta.",
+   "Verificare l'integrità di firmware e configurazioni tramite firme digitali."
+  ],
+  "references": [
+   "RFC 1350",
+   "RFC 2347",
+   "RFC 2348"
+  ]
+ },
+ {
+  "port": 70,
+  "protocol": "tcp",
+  "service": "gopher",
+  "name": "Gopher",
+  "description": "Gopher, definito nella RFC 1436, e un protocollo ipertestuale precedente al web, basato su menu e file di testo. Oggi e quasi scomparso ma sopravvive in comunità e archivi specializzati. Il traffico e in chiaro e non prevede autenticazione.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "Gopherd",
+   "Gophernicus",
+   "Lynx (client)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "Il rischio principale riguarda contenuti non controllati e la divulgazione di file presenti nella radice del server. Su host condivisi va configurato con directory radice dedicata.",
+  "recommendations": [
+   "Esporre solo le directory pubbliche con una radice isolata.",
+   "Disattivare il servizio se non più utilizzato."
+  ],
+  "references": [
+   "RFC 1436"
+  ]
+ },
+ {
+  "port": 79,
+  "protocol": "tcp",
+  "service": "finger",
+  "name": "Finger",
+  "description": "Finger, definito nella RFC 1288, fornisce informazioni su utenti e sessioni attive di un sistema remoto, come nome, ultimo accesso e file piano. Nei sistemi Unix degli anni Ottanta e Novanta era molto diffuso. Oggi è considerato una fonte di informazioni utile solo alla ricognizione.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "fingerd (BSD)",
+   "cfingerd",
+   "Sistemi Unix storici"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il servizio espone elenchi di utenti e informazioni personali. È stato usato nel worm Morris e continua a facilitare l'enumerazione di account validi per attacchi di password guessing.",
+  "recommendations": [
+   "Disattivare fingerd in inetd o systemd.",
+   "Bloccare la porta 79 sul firewall perimetrale."
+  ],
+  "references": [
+   "RFC 1288"
+  ]
+ },
+ {
+  "port": 80,
+  "protocol": "tcp",
+  "service": "http",
+  "name": "Hypertext Transfer Protocol",
+  "description": "HTTP è il protocollo di base del World Wide Web per la trasmissione di pagine, API e risorse tra client e server. Sulla porta 80 il traffico e in chiaro, quindi senza cifratura, a meno che non venga reindirizzato a HTTPS. È il vettore di ingresso principale per applicazioni web, API e servizi di gestione.",
+  "category": "web",
+  "risk": "medium",
+  "common_software": [
+   "Apache httpd",
+   "nginx",
+   "Microsoft IIS",
+   "lighttpd",
+   "Caddy",
+   "Node.js"
+  ],
+  "typical_devices": [
+   "web-server",
+   "linux-server",
+   "windows-pc",
+   "router",
+   "nas",
+   "ip-camera",
+   "printer"
+  ],
+  "notes": "Ogni applicazione esposta su HTTP diventa bersaglio di vulnerabilità come path traversal (CVE-2021-41773 in Apache 2.4.49), injection e exploit di componenti vulnerabili. Anche i dispositivi IoT e router espongono interfacce web spesso con credenziali di default.",
+  "recommendations": [
+   "Reindirizzare tutto il traffico HTTP verso HTTPS con HSTS.",
+   "Mantenere aggiornati server web e framework applicativi.",
+   "Proteggere le interfacce di amministrazione con autenticazione forte e accesso ristretto.",
+   "Usare un WAF e logging centralizzato per rilevare tentativi di sfruttamento."
+  ],
+  "references": [
+   "RFC 9110",
+   "RFC 9112",
+   "RFC 6797"
+  ]
+ },
+ {
+  "port": 88,
+  "protocol": "tcp/udp",
+  "service": "kerberos",
+  "name": "Kerberos Key Distribution Center",
+  "description": "Kerberos è il sistema di autenticazione a ticket usato da Active Directory e dagli ambienti Unix enterprise. Il KDC rilascia ticket di concessione e di servizio dopo una verifica delle credenziali, senza inviarle in chiaro. Sulla porta 88 risponde il centro di distribuzione delle chiavi (KDC).",
+  "category": "security-vpn",
+  "risk": "high",
+  "common_software": [
+   "Microsoft Active Directory KDC",
+   "MIT Kerberos",
+   "Heimdal"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "database-server"
+  ],
+  "notes": "Attacchi noti includono Kerberoasting, AS-REP roasting, Golden Ticket e Silver Ticket, oltre a falsificazione del PAC (CVE-2014-6324, MS14-068). Un KDC compromesso equivale al controllo del dominio.",
+  "recommendations": [
+   "Disabilitare RC4 e imporre AES per i ticket Kerberos.",
+   "Usare account di servizio gestiti (gMSA) con password lunghe.",
+   "Monitorare gli eventi 4768, 4769 e 4771 per richieste anomale.",
+   "Proteggere i controller di dominio con tiering e segmentazione amministrativa."
+  ],
+  "references": [
+   "RFC 4120",
+   "RFC 4556",
+   "RFC 6113"
+  ]
+ },
+ {
+  "port": 101,
+  "protocol": "tcp",
+  "service": "hostname",
+  "name": "NIC Host Name Server",
+  "description": "Il servizio hostname, originariamente usato dal Network Information Center per la risoluzione dei nomi host, e obsoleto è oggi privo di impiego. Non e più gestito dai sistemi moderni e viene rimosso dalle distribuzioni recenti. La sua presenza indica un software molto legacy.",
+  "category": "name-resolution",
+  "risk": "low",
+  "common_software": [
+   "Sistemi legacy"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il rischio consiste nella divulgazione di nomi host e nella superficie di un servizio non mantenuto.",
+  "recommendations": [
+   "Disattivare il servizio e rimuovere il pacchetto se presente.",
+   "Utilizzare DNS per la risoluzione dei nomi."
+  ],
+  "references": []
+ },
+ {
+  "port": 102,
+  "protocol": "tcp",
+  "service": "iso-tsap",
+  "name": "ISO-TSAP (RFC 1006) / Siemens S7comm",
+  "description": "La porta 102 ospita l'ISO Transport Service Access Point su TCP, definito dalla RFC 1006 per incapsulare i servizi OSI. In ambito industriale è utilizzata dal protocollo S7comm dei PLC Siemens SIMATIC per la comunicazione con HMI e sistemi SCADA. Nelle reti moderne compare quasi sempre in contesti industriali o di automazione.",
+  "category": "iot-camera",
+  "risk": "high",
+  "common_software": [
+   "Siemens SIMATIC S7",
+   "Siemens TIA Portal",
+   "Snap7 (client open source)",
+   "Software SCADA compatibili S7"
+  ],
+  "typical_devices": [
+   "iot",
+   "switch",
+   "firewall"
+  ],
+  "notes": "Il protocollo S7comm non prevede autenticazione robusta nelle versioni storiche e permette letture e scritture sui blocchi di memoria del PLC. Stuxnet e altri malware industriali hanno preso di mira questi canali; un accesso non autorizzato può alterare processi fisici.",
+  "recommendations": [
+   "Isolare i PLC in reti OT separate e raggiungibili solo tramite DMZ industriale.",
+   "Abilitare la protezione con password e il Know-how protection sui PLC supportati.",
+   "Monitorare il traffico S7 con IDS industriali e liste di controllo accessi restrittive."
+  ],
+  "references": [
+   "RFC 1006"
+  ]
+ },
+ {
+  "port": 105,
+  "protocol": "tcp/udp",
+  "service": "csnet-ns",
+  "name": "CSO Name Server (CCSO)",
+  "description": "Il CCSO Name Server, o Ph server, forniva una directory di nomi e indirizzi universitari basata sul protocollo ph/qi. Era diffuso nelle universita degli anni Ottanta e Novanta. Oggi e pressoche scomparso dalle reti moderne.",
+  "category": "directory",
+  "risk": "low",
+  "common_software": [
+   "CCSO Nameserver (legacy)",
+   "ph/qi"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il servizio espone informazioni di contatto degli utenti e non prevede autenticazione. Va disattivato se presente.",
+  "recommendations": [
+   "Disattivare il servizio CCSO/ph se non utilizzato.",
+   "Sostituire la directory con LDAP autenticato dove serve."
+  ],
+  "references": []
+ },
+ {
+  "port": 106,
+  "protocol": "tcp",
+  "service": "poppassd",
+  "name": "POP password change service",
+  "description": "La porta 106 ospitava il servizio poppassd, che permetteva agli utenti di modificare la password della casella di posta tramite un canale dedicato separato dal server POP. Il servizio era diffuso su server di posta Unix e su alcuni apparati 3Com, dove la stessa porta era associata al nome 3com-tsmux. Oggi è considerato obsoleto.",
+  "category": "email",
+  "risk": "medium",
+  "common_software": [
+   "Courier (poppassd)",
+   "Implementazioni legacy di poppassd",
+   "Apparati 3Com (legacy)"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server"
+  ],
+  "notes": "Il cambio password avviene spesso con credenziali in chiaro e senza protezione contro la forza bruta. Un servizio esposto consente di tentare password su account di posta validi.",
+  "recommendations": [
+   "Disattivare poppassd e gestire le password tramite un portale centralizzato con autenticazione forte.",
+   "Bloccare la porta 106 dalle reti pubbliche e applicare rate limiting."
+  ],
+  "references": []
+ },
+ {
+  "port": 109,
+  "protocol": "tcp",
+  "service": "pop2",
+  "name": "Post Office Protocol version 2",
+  "description": "POP2, definito nella RFC 937, e la versione storica del protocollo di accesso alla posta, superata da POP3. Non prevede meccanismi di sicurezza adeguati e richiede un'autenticazione in chiaro. Oggi non e supportato dai client di posta moderni.",
+  "category": "email",
+  "risk": "high",
+  "common_software": [
+   "Sistemi legacy UNIX",
+   "Server POP2 storici"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server"
+  ],
+  "notes": "Credenziali e messaggi viaggiano in chiaro. La presenza del servizio indica un server di posta molto datato che va aggiornato o dismesso.",
+  "recommendations": [
+   "Dismettere POP2 e migrare a POP3S o IMAPS.",
+   "Verificare che il server di posta non esponga più servizi legacy."
+  ],
+  "references": [
+   "RFC 937"
+  ]
+ },
+ {
+  "port": 110,
+  "protocol": "tcp",
+  "service": "pop3",
+  "name": "Post Office Protocol version 3",
+  "description": "POP3, definito nella RFC 1939, permette a un client di scaricare la posta dalla casella del server, di solito cancellandola dal server. Nella forma base usa credenziali e contenuti in chiaro. Viene oggi sostituito da IMAP o da POP3 su TLS sulla porta 995.",
+  "category": "email",
+  "risk": "high",
+  "common_software": [
+   "Dovecot",
+   "Courier",
+   "Microsoft Exchange POP3",
+   "Postfix (con Dovecot)"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Le credenziali inviate in chiaro sono intercettabili su reti non cifrate, e il comando STLS può essere soggetto a downgrade se il client accetta connessioni non cifrate. Un'esposizione pubblica senza TLS obbligatorio è un rischio elevato.",
+  "recommendations": [
+   "Usare POP3S (porta 995) o imporre STLS con TLS 1.2 o superiore.",
+   "Disabilitare l'autenticazione in chiaro (AUTH PLAIN senza TLS).",
+   "Limitare l'accesso alle sorgenti fidate e applicare rate limiting."
+  ],
+  "references": [
+   "RFC 1939",
+   "RFC 2595"
+  ]
+ },
+ {
+  "port": 111,
+  "protocol": "tcp/udp",
+  "service": "sunrpc",
+  "name": "ONC RPC Portmapper (rpcbind)",
+  "description": "Il portmapper ONC RPC, noto anche come rpcbind, associa i servizi RPC come NFS, NIS e mountd alle porte effettive. Il servizio è definito dalla RFC 5531 per il modello RPC e dai relativi documenti per il portmapper. Un host con rpcbind esposto rivela un ampio insieme di servizi RPC attivi.",
+  "category": "network-infrastructure",
+  "risk": "high",
+  "common_software": [
+   "rpcbind",
+   "portmap (legacy)",
+   "Solaris rpcbind",
+   "Linux NFS utils"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas",
+   "database-server"
+  ],
+  "notes": "Il portmapper elenca i servizi RPC attivi ed è usato per la ricognizione. Le versioni vecchie sono soggette ad amplificazione UDP per DDoS e i servizi RPC collegati (NFS, mountd) hanno avuto numerose vulnerabilità.",
+  "recommendations": [
+   "Bloccare rpcbind su Internet e limitarlo alle reti di storage o di gestione.",
+   "Disabilitare i servizi RPC non necessari come NFS, NIS e rstatd.",
+   "Usare NFSv4 con Kerberos quando possibile."
+  ],
+  "references": [
+   "RFC 5531",
+   "RFC 1833"
+  ]
+ },
+ {
+  "port": 113,
+  "protocol": "tcp",
+  "service": "ident",
+  "name": "Identification Protocol (auth)",
+  "description": "Ident, definito nella RFC 1413, permette a un server di chiedere a un host remoto quale utente possiede una specifica connessione TCP. Veniva usato da IRC e da server SMTP per l'identificazione. Oggi è considerato poco affidabile è spesso disattivato.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "identd",
+   "oidentd",
+   "pidentd",
+   "Windows Ident (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Le risposte sono facilmente falsificabili è il servizio può rivelare account locali. Chi lo usa in modo cieco per l'autenticazione va considerato a rischio di spoofing.",
+  "recommendations": [
+   "Non usare ident per decisioni di sicurezza o autenticazione.",
+   "Disattivare identd sui server pubblici.",
+   "Bloccare la porta 113 in ingresso dal perimetro quando non serve."
+  ],
+  "references": [
+   "RFC 1413"
+  ]
+ },
+ {
+  "port": 119,
+  "protocol": "tcp",
+  "service": "nntp",
+  "name": "Network News Transfer Protocol",
+  "description": "NNTP, definito nella RFC 3977, e il protocollo usato per trasferire e leggere i messaggi dei newsgroup Usenet. Le connessioni tra server e client sono in chiaro salvo l'uso di TLS sulla porta 563. Il protocollo e rimasto in uso in nicchie tecniche e in alcuni archivi.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "INN",
+   "Diablo",
+   "Leafnode",
+   "Cyrus NNTP",
+   "Newsgroup servers commerciali"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "Il servizio può essere usato per distribuire contenuti illegali o per scopi di abuso. Le configurazioni non autenticate possono essere sfruttate come relay di contenuti.",
+  "recommendations": [
+   "Imporre autenticazione e TLS su NNTP (porta 563).",
+   "Limitare la lettura e la pubblicazione agli utenti autorizzati.",
+   "Monitorare i volumi di traffico per rilevare abusi."
+  ],
+  "references": [
+   "RFC 3977",
+   "RFC 4642"
+  ]
+ },
+ {
+  "port": 123,
+  "protocol": "udp",
+  "service": "ntp",
+  "name": "Network Time Protocol",
+  "description": "NTP, definito nella RFC 5905, sincronizza gli orologi dei sistemi con sorgenti di tempo di riferimento con precisione al millisecondo o migliore. È indispensabile per Kerberos, log e certificati. Un server NTP può anche esporre comandi di monitoraggio abusabili.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "ntpd",
+   "chrony",
+   "Windows Time Service",
+   "systemd-timesyncd",
+   "NTPsec"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "router",
+   "firewall",
+   "switch",
+   "nas"
+  ],
+  "notes": "La vecchia funzione monlist di ntpd (CVE-2013-5211) permetteva amplificazione DDoS molto intensa. Versioni datate di ntpd presentano anche altre vulnerabilità di controllo accessi.",
+  "recommendations": [
+   "Mantenere ntpd o chrony aggiornati e disabilitare monlist e le query di controllo non necessarie.",
+   "Limitare le query NTP alla rete locale con restrict nelle configurazioni.",
+   "Usare sorgenti NTP autenticate (NTS) quando supportate."
+  ],
+  "references": [
+   "RFC 5905",
+   "RFC 8915"
+  ]
+ },
+ {
+  "port": 135,
+  "protocol": "tcp/udp",
+  "service": "epmap",
+  "name": "Microsoft RPC Endpoint Mapper",
+  "description": "L'Endpoint Mapper di Microsoft RPC, noto anche come DCE/RPC locator, elenca i servizi RPC disponibili sul sistema e le relative porte dinamiche. È un componente centrale di Windows per la comunicazione tra servizi, Exchange, WMI e DCOM. Rappresenta il primo punto di contatto per molti attacchi a reti Windows.",
+  "category": "windows",
+  "risk": "high",
+  "common_software": [
+   "Windows RPC",
+   "Microsoft Exchange",
+   "WMI",
+   "DCOM"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "database-server",
+   "mail-server"
+  ],
+  "notes": "La porta 135 è spesso usata nei worm e negli attacchi di movimento laterale come Blaster (CVE-2003-0352) ed e bersaglio di exploit DCOM e RPC. Il servizio non dovrebbe essere raggiungibile da reti non fidate.",
+  "recommendations": [
+   "Bloccare la porta 135 sul firewall perimetrale e su quelli di host.",
+   "Applicare le patch RPC e DCOM e limitare l'accesso WMI ai soli amministratori.",
+   "Segmentare la rete Windows in zone con regole di traffico minime."
+  ],
+  "references": [
+   "MS-RPCE",
+   "C706"
+  ]
+ },
+ {
+  "port": 137,
+  "protocol": "udp",
+  "service": "netbios-ns",
+  "name": "NetBIOS Name Service",
+  "description": "Il NetBIOS Name Service, definito nelle RFC 1001 e 1002, risolve nomi NetBIOS in indirizzi IP su reti Windows locali. Usa broadcast e unicast UDP per registrazione, interrogazione e rilascio dei nomi. Su reti moderne e in gran parte sostituito da DNS, ma resta attivo in molte installazioni.",
+  "category": "windows",
+  "risk": "high",
+  "common_software": [
+   "Windows NetBIOS over TCP/IP",
+   "Samba (nmbd)"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "nas",
+   "linux-server",
+   "printer"
+  ],
+  "notes": "Il protocollo non autenticato consente lo spoofing dei nomi (attacco di poisoning come Responder) per rubare hash NTLMv2. Le scansioni NetBIOS rivelano nomi macchina e domini.",
+  "recommendations": [
+   "Disabilitare NetBIOS over TCP/IP sulle schede di rete dove non serve.",
+   "Disattivare LLMNR e NBT-NS tramite Group Policy.",
+   "Usare DNS e Kerberos al posto dei nomi NetBIOS."
+  ],
+  "references": [
+   "RFC 1001",
+   "RFC 1002"
+  ]
+ },
+ {
+  "port": 138,
+  "protocol": "udp",
+  "service": "netbios-dgm",
+  "name": "NetBIOS Datagram Service",
+  "description": "Il NetBIOS Datagram Service trasporta messaggi di datagramma NetBIOS come il browsing dei domini e le notifiche di servizio. Viene usato insieme al NetBIOS Name Service e al servizio di sessione. Nelle reti moderne compare principalmente in ambienti Windows legacy.",
+  "category": "windows",
+  "risk": "high",
+  "common_software": [
+   "Windows NetBIOS",
+   "Samba"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "nas",
+   "linux-server"
+  ],
+  "notes": "Come gli altri servizi NetBIOS, espone informazioni su domini e macchine e può essere sfruttato per la ricognizione e per attacchi di relay di autenticazione.",
+  "recommendations": [
+   "Disabilitare NetBIOS su interfacce non necessarie.",
+   "Bloccare la porta 138 UDP tra segmenti di rete non fidati."
+  ],
+  "references": [
+   "RFC 1001",
+   "RFC 1002"
+  ]
+ },
+ {
+  "port": 139,
+  "protocol": "tcp",
+  "service": "netbios-ssn",
+  "name": "NetBIOS Session Service",
+  "description": "Il NetBIOS Session Service apre una sessione su TCP per la condivisione di file e stampanti tramite SMB su NetBIOS. È il canale usato dai client Windows legacy per accedere alle condivisioni. Nei sistemi moderni SMB opera direttamente sulla porta 445.",
+  "category": "windows",
+  "risk": "high",
+  "common_software": [
+   "Windows SMB over NetBIOS",
+   "Samba",
+   "Windows file sharing legacy"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "nas",
+   "linux-server",
+   "printer"
+  ],
+  "notes": "Il servizio e bersaglio di scansioni e di exploit SMB storici. La combinazione di NetBIOS con SMBv1 è stata sfruttata da worm come WannaCry tramite il percorso SMB (CVE-2017-0144).",
+  "recommendations": [
+   "Disabilitare SMBv1 e usare solo SMB 3.x con firma obbligatoria.",
+   "Bloccare la porta 139 sul perimetro e sulle reti non fidate.",
+   "Disattivare la condivisione file sugli host che non la richiedono."
+  ],
+  "references": [
+   "RFC 1001",
+   "RFC 1002",
+   "MS-SMB2"
+  ]
+ },
+ {
+  "port": 143,
+  "protocol": "tcp",
+  "service": "imap",
+  "name": "Internet Message Access Protocol",
+  "description": "IMAP, definito nella RFC 9051, permette ai client di gestire la posta direttamente sul server, con sincronizzazione di cartelle è stati dei messaggi. Sulla porta 143 il traffico può essere protetto tramite STARTTLS, mentre la variante IMAPS usa la porta 993. È il protocollo di accesso alla posta più diffuso per i client moderni.",
+  "category": "email",
+  "risk": "medium",
+  "common_software": [
+   "Dovecot",
+   "Cyrus IMAP",
+   "Microsoft Exchange",
+   "Courier IMAP"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Il comando STARTTLS può essere soggetto a downgrade se il client accetta connessioni in chiaro. Le vulnerabilità di Dovecot e dei server IMAP incidono su accesso e autenticazione dei messaggi.",
+  "recommendations": [
+   "Imporre STARTTLS obbligatorio o preferire IMAPS sulla porta 993.",
+   "Usare autenticazione forte, MFA e OAuth dove supportato.",
+   "Limitare l'accesso ai client fidati e monitorare tentativi di login falliti."
+  ],
+  "references": [
+   "RFC 9051",
+   "RFC 3501"
+  ]
+ },
+ {
+  "port": 161,
+  "protocol": "udp",
+  "service": "snmp",
+  "name": "Simple Network Management Protocol",
+  "description": "SNMP, definito nelle RFC 3411 e seguenti, permette di interrogare e configurare apparati di rete tramite MIB e OID. Le versioni 1 e 2c usano community string in chiaro, mentre la versione 3 offre autenticazione e cifratura. È uno dei servizi più diffusi per il monitoraggio di router, switch, stampanti e server.",
+  "category": "monitoring",
+  "risk": "high",
+  "common_software": [
+   "Net-SNMP",
+   "Cisco IOS SNMP",
+   "HP iLO",
+   "Zabbix",
+   "PRTG",
+   "Windows SNMP Service"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "firewall",
+   "printer",
+   "nas",
+   "linux-server",
+   "windows-pc",
+   "iot"
+  ],
+  "notes": "Le community string di default public e private sono ricorrenti e consentono la lettura o la scrittura della configurazione. L'abuso di SNMPv1/2c per la ricognizione e per la raccolta di configurazioni resta attuale.",
+  "recommendations": [
+   "Migrare a SNMPv3 con autenticazione SHA e cifratura AES.",
+   "Cambiare le community di default e limitare l'accesso tramite ACL agli IP di gestione.",
+   "Disabilitare SNMP write dove non richiesto e monitorare le modifiche alla MIB."
+  ],
+  "references": [
+   "RFC 3411",
+   "RFC 3412",
+   "RFC 3413",
+   "RFC 3414",
+   "RFC 3416",
+   "RFC 3584"
+  ]
+ },
+ {
+  "port": 162,
+  "protocol": "udp",
+  "service": "snmptrap",
+  "name": "SNMP Trap",
+  "description": "SNMP Trap, o notifica, permette a un agente SNMP di inviare spontaneamente eventi e allarmi al gestore di rete senza essere interrogato. È usata per segnalare guasti, soglie superate e cambi di stato. Il canale non prevede normalmente conferma di ricezione.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "Net-SNMP",
+   "Nagios",
+   "Zabbix",
+   "Cisco IOS",
+   "HP OpenView"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "firewall",
+   "linux-server",
+   "printer",
+   "nas"
+  ],
+  "notes": "Le trap in SNMPv1 e v2c contengono community string in chiaro e possono essere falsificate. Un ricevitore trap non protetto può essere sfruttato per iniezione di falsi allarmi.",
+  "recommendations": [
+   "Usare SNMPv3 con trap autenticate e cifrate quando possibile.",
+   "Limitare il ricevitore trap agli IP di monitoraggio legittimi.",
+   "Verificare l'origine delle trap confrontandole con l'inventario."
+  ],
+  "references": [
+   "RFC 3430"
+  ]
+ },
+ {
+  "port": 177,
+  "protocol": "tcp/udp",
+  "service": "xdmcp",
+  "name": "X Display Manager Control Protocol",
+  "description": "XDMCP permette a un terminale X di connettersi a un display manager remoto e ottenere una sessione grafica. È definito dal consorzio X11 e prevede una fase di negoziazione prima della sessione grafica. Oggi è considerato insicuro e sostituito da SSH con inoltro X o da soluzioni VNC/RDP cifrate.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "XDM",
+   "GDM (modalita XDMCP)",
+   "KDM",
+   "LightDM"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "XDMCP non cifra il traffico e consente a un attaccante di intercettare sessioni grafiche e di osservare tastiera e schermo. Viene anche sfruttato per la scansione di display X esposti.",
+  "recommendations": [
+   "Disabilitare XDMCP nei display manager e usare SSH per sessioni grafiche.",
+   "Bloccare la porta 177 dalla rete non fidata.",
+   "Verificare con xhost e le ACL che non siano consentite connessioni arbitrarie."
+  ],
+  "references": [
+   "X Display Manager Control Protocol (X.Org)"
+  ]
+ },
+ {
+  "port": 179,
+  "protocol": "tcp",
+  "service": "bgp",
+  "name": "Border Gateway Protocol",
+  "description": "BGP, definito nella RFC 4271, e il protocollo di routing che scambia le rotte tra sistemi autonomi su Internet. Le sessioni BGP sono instaurate su TCP porta 179 tra router vicini. È il fondamento della raggiungibilità globale di Internet.",
+  "category": "network-infrastructure",
+  "risk": "high",
+  "common_software": [
+   "FRRouting",
+   "BIRD",
+   "Cisco IOS XR",
+   "Juniper Junos",
+   "Arista EOS"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "firewall"
+  ],
+  "notes": "Hijacking di rotte, route leak e falsificazione di annunci hanno causato interruzioni rilevanti. Le sessioni non autenticate o con password deboli (TCP MD5 legacy) sono un vettore di attacco.",
+  "recommendations": [
+   "Abilitare TCP-AO o MD5 per autenticare le sessioni BGP tra peer.",
+   "Applicare filtri di prefisso e RPKI per validare gli annunci.",
+   "Limitare la porta 179 agli indirizzi dei peer configurati tramite ACL."
+  ],
+  "references": [
+   "RFC 4271",
+   "RFC 4272",
+   "RFC 5925",
+   "RFC 6811"
+  ]
+ },
+ {
+  "port": 194,
+  "protocol": "tcp/udp",
+  "service": "irc",
+  "name": "Internet Relay Chat",
+  "description": "IRC, definito nella RFC 1459 e nelle successive, e un protocollo di chat testuale in tempo reale basato su canali e server interconnessi. Storicamente ha ospitato comunità tecniche e di gaming. Oggi e in uso per nicchie e in alcuni progetti open source.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "UnrealIRCd",
+   "InspIRCd",
+   "Ergo",
+   "Libera.Chat",
+   "Ircd-hybrid"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "IRC è stato storicamente usato come canale di comando e controllo (C2) per botnet. Il traffico in chiaro e facilmente analizzabile e i server non autenticati possono essere abusati per spam.",
+  "recommendations": [
+   "Usare IRC su TLS (porta 6697 o 994) quando il client lo supporta.",
+   "Controllare i canali pubblici con regole di accesso e autenticazione.",
+   "Monitorare connessioni IRC in uscita da host che non dovrebbero usarlo."
+  ],
+  "references": [
+   "RFC 1459",
+   "RFC 2810",
+   "RFC 2811",
+   "RFC 2812",
+   "RFC 2813"
+  ]
+ },
+ {
+  "port": 199,
+  "protocol": "tcp",
+  "service": "smux",
+  "name": "SNMP Unix Multiplexer",
+  "description": "SMUX, definito nella RFC 1227, permette a più sottoagenti SNMP di collegarsi a un unico agente tramite una connessione multiplexata. È stato usato su sistemi Unix per estendere la MIB. Oggi ha poco uso ed e sostituito da AgentX.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "Net-SNMP (legacy)",
+   "Sistemi Unix storici"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "router",
+   "switch"
+  ],
+  "notes": "Il servizio eredita i rischi di SNMP, in particolare la gestione di community deboli e la mancanza di cifratura.",
+  "recommendations": [
+   "Migrare a AgentX o a SNMPv3 con autenticazione.",
+   "Limitare l'accesso alla porta 199 ai soli gestori di rete."
+  ],
+  "references": [
+   "RFC 1227"
+  ]
+ },
+ {
+  "port": 201,
+  "protocol": "tcp/udp",
+  "service": "at-rtmp",
+  "name": "AppleTalk Routing Maintenance Protocol (RTMP)",
+  "description": "RTMP fa parte della suite AppleTalk e scambia informazioni di instradamento tra router AppleTalk per mantenere aggiornate le tabelle delle reti. Il protocollo risale agli anni Ottanta ed è stato ampiamente sostituito da IP. La porta è registrata per compatibilità con apparati e reti legacy.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "Apple AppleTalk (legacy)",
+   "Router Cisco legacy con AppleTalk"
+  ],
+  "typical_devices": [
+   "router",
+   "mac"
+  ],
+  "notes": "RTMP non prevede autenticazione e può' essere sfruttato per iniettare rotte false nelle reti AppleTalk ancora attive.",
+  "recommendations": [
+   "Dismettere AppleTalk dove ancora presente.",
+   "Filtrare il traffico AppleTalk sulle interfacce di confine."
+  ],
+  "references": []
+ },
+ {
+  "port": 202,
+  "protocol": "tcp/udp",
+  "service": "at-nbp",
+  "name": "AppleTalk Name Binding Protocol (NBP)",
+  "description": "NBP associa i nomi simbolici dei servizi AppleTalk, come stampanti e condivisioni, ai relativi indirizzi di rete. Serviva per la scoperta dei servizi nelle reti Macintosh degli anni Ottanta e Novanta. Oggi non ha uso pratico.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "Apple AppleTalk (legacy)"
+  ],
+  "typical_devices": [
+   "mac",
+   "printer",
+   "router"
+  ],
+  "notes": "Il rischio consiste nella divulgazione dei servizi disponibili sulla rete AppleTalk. Il protocollo non prevede autenticazione.",
+  "recommendations": [
+   "Disattivare AppleTalk e i servizi NBP sui sistemi.",
+   "Limitare la visibilità dei servizi al solo segmento locale."
+  ],
+  "references": []
+ },
+ {
+  "port": 204,
+  "protocol": "tcp/udp",
+  "service": "at-echo",
+  "name": "AppleTalk Echo Protocol",
+  "description": "Il servizio AppleTalk Echo restituisce i pacchetti ricevuti al mittente, con la stessa funzione di echo IP, per verificare la connettività tra nodi AppleTalk. È un servizio di diagnostica legacy, non più' utilizzato sulle reti moderne.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "Apple AppleTalk (legacy)"
+  ],
+  "typical_devices": [
+   "mac",
+   "router"
+  ],
+  "notes": "Come l'echo IP, può' essere usato per la ricognizione dei nodi presenti e per attività di amplificazione se mal configurato.",
+  "recommendations": [
+   "Disattivare il servizio echo AppleTalk sui nodi e sui router.",
+   "Filtrare il traffico AppleTalk sulle interfacce di confine."
+  ],
+  "references": []
+ },
+ {
+  "port": 206,
+  "protocol": "tcp/udp",
+  "service": "at-zis",
+  "name": "AppleTalk Zone Information Protocol (ZIP)",
+  "description": "ZIP, il protocollo AppleTalk di informazioni sulle zone, fornisce l'elenco dei gruppi logici di nodi di rete e la loro corrispondenza con le reti fisiche. Era usato per organizzare la rete Macintosh in zone. Oggi è obsoleto.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "Apple AppleTalk (legacy)",
+   "Router AppleTalk"
+  ],
+  "typical_devices": [
+   "router",
+   "mac"
+  ],
+  "notes": "La mappa delle zone rivela la struttura logica della rete. Non prevede autenticazione.",
+  "recommendations": [
+   "Dismettere AppleTalk e rimuovere la configurazione delle zone.",
+   "Bloccare il traffico ZIP tra segmenti non fidati."
+  ],
+  "references": []
+ },
+ {
+  "port": 210,
+  "protocol": "tcp/udp",
+  "service": "z39.50",
+  "name": "ANSI Z39.50",
+  "description": "Z39.50 è un protocollo standard per la ricerca e il recupero di informazioni tra sistemi bibliografici e di catalogazione. È usato da biblioteche e archivi per interrogare cataloghi remoti. Il protocollo e complesso è spesso configurato senza controlli di accesso granulari.",
+  "category": "database",
+  "risk": "medium",
+  "common_software": [
+   "YAZ",
+   "Koha",
+   "Voyager",
+   "Aleph"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "database-server",
+   "web-server"
+  ],
+  "notes": "Un server Z39.50 esposto può consentire ricerche massive e, in alcune implementazioni, l'accesso a record non pubblici. Le configurazioni di default spesso non richiedono autenticazione.",
+  "recommendations": [
+   "Richiedere autenticazione e limitare le ricerche in base al ruolo.",
+   "Esporre il servizio solo tramite proxy con limiti di velocità.",
+   "Aggiornare il software di catalogazione e monitorare le query anomale."
+  ],
+  "references": [
+   "ANSI/NISO Z39.50"
+  ]
+ },
+ {
+  "port": 213,
+  "protocol": "tcp/udp",
+  "service": "ipx",
+  "name": "Internetwork Packet Exchange (IPX) over IP",
+  "description": "IPX è il livello di rete del protocollo Novell NetWare, usato nelle reti locali aziendali negli anni Novanta. La porta 213 è registrata per l'incapsulamento di IPX su IP. Oggi la tecnologia è dismessa e compare solo in reti legacy.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Novell NetWare (legacy)",
+   "Gateway IPX/IP legacy"
+  ],
+  "typical_devices": [
+   "router",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "I servizi NetWare legacy spesso non ricevono aggiornamenti e non prevedono cifratura. L'incapsulamento IPX su IP può' esporre server NetWare alle reti non fidate.",
+  "recommendations": [
+   "Dismettere NetWare e il trasporto IPX.",
+   "Filtrare l'incapsulamento IPX sul perimetro e isolare i sistemi legacy."
+  ],
+  "references": []
+ },
+ {
+  "port": 280,
+  "protocol": "tcp",
+  "service": "http-mgmt",
+  "name": "HTTP Management",
+  "description": "La porta 280 e registrata per interfacce di gestione HTTP di apparati, usate per configurare router, server e dispositivi di rete tramite browser. Non ha un servizio standard unico, perché i vendor la utilizzano in modo indipendente. Sulla rete compare spesso su appliance di rete e stampanti.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Interfacce web di apparati di rete",
+   "Stampanti di rete"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "printer",
+   "firewall",
+   "nas"
+  ],
+  "notes": "Le interfacce di gestione web sono spesso protette da credenziali di default e hanno avuto vulnerabilità di autenticazione e di iniezione. Vanno esposte solo nella rete di gestione.",
+  "recommendations": [
+   "Cambiare le credenziali di default e abilitare HTTPS con certificati validi.",
+   "Limitare l'accesso alla porta alla rete di amministrazione.",
+   "Aggiornare il firmware dell'apparato con regolarità."
+  ],
+  "references": []
+ },
+ {
+  "port": 318,
+  "protocol": "tcp/udp",
+  "service": "pkix-timestamp",
+  "name": "PKIX Time Stamp Protocol (TSP)",
+  "description": "Il Time Stamp Protocol, definito nella RFC 3161, permette di ottenere da una Time Stamping Authority una marca temporale firmata digitalmente su un dato. La marca attesta che il dato esisteva a un certo istante. La porta 318 è quella registrata per il servizio TSP.",
+  "category": "security-vpn",
+  "risk": "low",
+  "common_software": [
+   "OpenSSL ts",
+   "TSA commerciali",
+   "Strumenti di firma digitale"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "La sicurezza del servizio dipende dalla fiducia nella TSA e dalla protezione della chiave di firma. Una TSA compromessa può' emettere marche false.",
+  "recommendations": [
+   "Usare Time Stamping Authority riconosciute e verificare la catena dei certificati.",
+   "Proteggere le chiavi di firma con HSM."
+  ],
+  "references": [
+   "RFC 3161"
+  ]
+ },
+ {
+  "port": 319,
+  "protocol": "udp",
+  "service": "ptp-event",
+  "name": "Precision Time Protocol event",
+  "description": "PTP, definito nello standard IEEE 1588, sincronizza gli orologi con precisione sub-microsecondo nelle reti industriali, di telecomunicazione e finanziarie. La porta 319 trasporta i messaggi di evento che richiedono timestamp hardware. È usata insieme alla porta 320 per i messaggi generali.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "linuxptp",
+   "ptpd",
+   "Cisco IOS PTP",
+   "Meinberg",
+   "Juniper"
+  ],
+  "typical_devices": [
+   "switch",
+   "router",
+   "linux-server"
+  ],
+  "notes": "Il protocollo non autenticato espone a manipolazione del tempo e alla possibilità di far diventare un attaccante grandmaster. Le reti di automazione e finanza sono le più sensibili.",
+  "recommendations": [
+   "Usare il profilo PTP con autenticazione (IEEE 1588-2019) dove supportato.",
+   "Limitare i domini PTP a segmenti dedicati.",
+   "Monitorare cambi di grandmaster nel dominio."
+  ],
+  "references": [
+   "IEEE 1588-2019"
+  ]
+ },
+ {
+  "port": 320,
+  "protocol": "udp",
+  "service": "ptp-general",
+  "name": "Precision Time Protocol general",
+  "description": "La porta 320 trasporta i messaggi generali PTP, come annunci, follow-up e richieste di gestione, che completano gli eventi trasmessi sulla 319. Il protocollo è definito dallo standard IEEE 1588 e opera su reti Ethernet con supporto hardware al timestamp.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "linuxptp",
+   "ptpd",
+   "Switch industriali"
+  ],
+  "typical_devices": [
+   "switch",
+   "router",
+   "linux-server"
+  ],
+  "notes": "Come la 319, il traffico non autenticato permette la manipolazione del tempo di sistema e la falsificazione di grandmaster.",
+  "recommendations": [
+   "Abilitare i meccanismi di autenticazione PTP disponibili.",
+   "Isolare il traffico PTP in una VLAN dedicata."
+  ],
+  "references": [
+   "IEEE 1588-2019"
+  ]
+ },
+ {
+  "port": 322,
+  "protocol": "tcp",
+  "service": "rtsps",
+  "name": "Real Time Streaming Protocol over TLS (RTSPS)",
+  "description": "RTSPS è la variante di RTSP protetta da TLS, pensata per il controllo cifrato dei flussi video. È raccomandata al posto di RTSP in chiaro sulla porta 554, quando il server o la telecamera la supportano. Il flusso multimediale successivo può' restare su RTP separato.",
+  "category": "media-streaming",
+  "risk": "low",
+  "common_software": [
+   "Live555",
+   "VLC",
+   "GStreamer",
+   "Telecamere IP con firmware recente"
+  ],
+  "typical_devices": [
+   "ip-camera",
+   "nas",
+   "linux-server"
+  ],
+  "notes": "La cifratura protegge comandi e credenziali, ma la fiducia nei certificati dei dispositivi IoT è spesso debole, con certificati autofirmati o non aggiornati.",
+  "recommendations": [
+   "Usare certificati validi e autenticazione digest.",
+   "Verificare che la porta 554 in chiaro sia disabilitata sulle telecamere."
+  ],
+  "references": [
+   "RFC 7826"
+  ]
+ },
+ {
+  "port": 323,
+  "protocol": "tcp",
+  "service": "rpki-rtr",
+  "name": "RPKI-to-Router protocol",
+  "description": "Il protocollo RPKI-to-Router, definito nella RFC 8210, trasmette ai router dati di validazione delle origini BGP provenienti dai validatori RPKI. Permette di scartare annunci di rotte con origine non autorizzata. Il trasporto avviene su TCP porta 323 in chiaro o su TLS sulla porta 324.",
+  "category": "security-vpn",
+  "risk": "medium",
+  "common_software": [
+   "Routinator",
+   "FORT validator",
+   "rpki-client",
+   "OctoRPKI",
+   "Cisco IOS XR"
+  ],
+  "typical_devices": [
+   "router",
+   "linux-server"
+  ],
+  "notes": "La versione in chiaro non e protetta dalla manipolazione del canale tra validatore e router. Un validatore non autenticato può introdurre dati di validazione falsi.",
+  "recommendations": [
+   "Preferire la variante TLS sulla porta 324 con certificati validi.",
+   "Limitare la porta 323 ai soli validatori configurati.",
+   "Monitorare la sincronizzazione RPKI e le rotte invalide."
+  ],
+  "references": [
+   "RFC 8210",
+   "RFC 6810"
+  ]
+ },
+ {
+  "port": 324,
+  "protocol": "tcp",
+  "service": "rpki-rtr-tls",
+  "name": "RPKI-to-Router protocol over TLS",
+  "description": "La porta 324 e la variante TLS del protocollo RPKI-to-Router definito nella RFC 8210. Il canale tra validatore RPKI e router e protetto da TLS e autenticato tramite certificati. È la configurazione raccomandata per le reti di produzione.",
+  "category": "security-vpn",
+  "risk": "low",
+  "common_software": [
+   "Routinator",
+   "rpki-client",
+   "FORT validator",
+   "Cisco IOS XR"
+  ],
+  "typical_devices": [
+   "router",
+   "linux-server"
+  ],
+  "notes": "Se configurata correttamente riduce i rischi della variante in chiaro. Restano rilevanti gli errori di configurazione dei certificati e l'esposizione di validatori non aggiornati.",
+  "recommendations": [
+   "Usare certificati validi e verificare la catena di fiducia tra router e validatore.",
+   "Aggiornare regolarmente il validatore RPKI."
+  ],
+  "references": [
+   "RFC 8210"
+  ]
+ },
+ {
+  "port": 389,
+  "protocol": "tcp/udp",
+  "service": "ldap",
+  "name": "Lightweight Directory Access Protocol",
+  "description": "LDAP, definito nelle RFC 4511 e seguenti, consente di interrogare e modificare directory di utenti, gruppi e risorse. È alla base di Active Directory, OpenLDAP e di molti sistemi di autenticazione centralizzata. Sulla porta 389 il traffico può essere in chiaro o protetto con StartTLS.",
+  "category": "directory",
+  "risk": "high",
+  "common_software": [
+   "Microsoft Active Directory",
+   "OpenLDAP",
+   "389 Directory Server",
+   "FreeIPA"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "database-server",
+   "nas"
+  ],
+  "notes": "Le binding semplici senza cifratura espongono credenziali in chiaro. Attacchi come LDAP relay e la ricerca anonima di oggetti sono frequenti. Su UDP la porta 389 è usata dai client Windows per il Netlogon (CLDAP).",
+  "recommendations": [
+   "Imporre LDAP signing e channel binding in Active Directory.",
+   "Disabilitare i bind anonimi e i bind non cifrati.",
+   "Usare LDAPS (636) o StartTLS per ogni autenticazione."
+  ],
+  "references": [
+   "RFC 4511",
+   "RFC 4513",
+   "RFC 2251"
+  ]
+ },
+ {
+  "port": 427,
+  "protocol": "tcp/udp",
+  "service": "svrloc",
+  "name": "Service Location Protocol",
+  "description": "SLP, definito nella RFC 2608, permette ai dispositivi di annunciare e scoprire servizi di rete come stampanti, file server e dispositivi embedded senza configurazione manuale. Usa messaggi multicast e unicast UDP e TCP sulla porta 427. Il protocollo è presente in molte stampanti e sistemi legacy.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "OpenSLP",
+   "Apple Bonjour (in parte)",
+   "Stampanti di rete",
+   "Sistemi Novell e Solaris"
+  ],
+  "typical_devices": [
+   "printer",
+   "nas",
+   "router",
+   "iot",
+   "linux-server"
+  ],
+  "notes": "Il protocollo consente di enumerare servizi e dispositivi sulla rete e di attivare amplificazione UDP tramite richieste multicast. Le implementazioni vecchie hanno avuto vulnerabilità di overflow.",
+  "recommendations": [
+   "Disabilitare SLP sulle reti non necessarie e filtrare il multicast su porta 427.",
+   "Aggiornare i firmware di stampanti e dispositivi embedded.",
+   "Limitare l'accesso a SLP ai segmenti locali."
+  ],
+  "references": [
+   "RFC 2608",
+   "RFC 2165"
+  ]
+ },
+ {
+  "port": 434,
+  "protocol": "tcp/udp",
+  "service": "mobileip-agent",
+  "name": "Mobile IP Agent",
+  "description": "Mobile IP, definito nella RFC 5944, permette a un nodo mobile di mantenere lo stesso indirizzo IP durante gli spostamenti tramite agenti home e foreign. La porta 434 è usata per la registrazione e per l'annuncio degli agenti. Nelle reti attuali il protocollo è poco diffuso e sostituito da VPN e IPsec.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Cisco IOS Mobile IP",
+   "Home agent open source"
+  ],
+  "typical_devices": [
+   "router",
+   "linux-server"
+  ],
+  "notes": "Le registrazioni devono essere autenticate con chiavi condivise. Senza autenticazione un attaccante può' reindirizzare il traffico di un nodo mobile.",
+  "recommendations": [
+   "Abilitare l'autenticazione delle registrazioni tra nodo mobile e home agent.",
+   "Limitare gli agenti ai peer configurati tramite ACL."
+  ],
+  "references": [
+   "RFC 5944",
+   "RFC 3344"
+  ]
+ },
+ {
+  "port": 435,
+  "protocol": "tcp/udp",
+  "service": "mobilip-mn",
+  "name": "Mobile IP Mobile Node",
+  "description": "La porta 435 è la controparte dei nodi mobili nel protocollo Mobile IP, usata dai dispositivi che si registrano presso il proprio home agent durante gli spostamenti. Come la 434, il protocollo è oggi poco diffuso e sostituito da soluzioni VPN.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Cisco IOS Mobile IP",
+   "Home agent open source"
+  ],
+  "typical_devices": [
+   "router",
+   "smartphone",
+   "linux-server"
+  ],
+  "notes": "Valgono le stesse criticità della porta 434 sull'autenticazione delle registrazioni.",
+  "recommendations": [
+   "Usare autenticazione cifrata delle registrazioni Mobile IP.",
+   "Preferire VPN con IKEv2 per la mobilità."
+  ],
+  "references": [
+   "RFC 5944"
+  ]
+ },
+ {
+  "port": 443,
+  "protocol": "tcp/udp",
+  "service": "https",
+  "name": "HTTP over TLS (HTTPS)",
+  "description": "HTTPS e HTTP incapsulato in TLS, e lo standard per la navigazione e le API sicure. Su UDP la porta 443 ospita QUIC e HTTP/3, sempre protetti da TLS 1.3. È la porta più esposta su Internet, con migliaia di servizi che la usano.",
+  "category": "web",
+  "risk": "medium",
+  "common_software": [
+   "Apache httpd",
+   "nginx",
+   "Microsoft IIS",
+   "Caddy",
+   "Cloudflare",
+   "HAProxy"
+  ],
+  "typical_devices": [
+   "web-server",
+   "router",
+   "firewall",
+   "nas",
+   "linux-server",
+   "windows-pc",
+   "printer",
+   "ip-camera"
+  ],
+  "notes": "Attacchi tipici sono lo sfruttamento di versioni vulnerabili dei server, la scadenza o la mancata validazione dei certificati e le configurazioni TLS deboli. Le vulnerabilità Heartbleed (CVE-2014-0160) e POODLE hanno interessato questa porta.",
+  "recommendations": [
+   "Usare solo TLS 1.2 e 1.3 con suite moderne e disabilitare SSLv3 e TLS 1.0/1.1.",
+   "Rinnovare certificati e abilitare HSTS e OCSP stapling.",
+   "Mantenere aggiornate librerie TLS come OpenSSL."
+  ],
+  "references": [
+   "RFC 8446",
+   "RFC 9110",
+   "RFC 9000",
+   "RFC 9114"
+  ]
+ },
+ {
+  "port": 444,
+  "protocol": "tcp",
+  "service": "snpp",
+  "name": "Simple Network Paging Protocol",
+  "description": "SNPP, definito nella RFC 1861, permette di inviare messaggi di paging a dispositivi di reperibilità tramite una connessione TCP. Era usato dalle società di telecomunicazione e dai sistemi di allarme. Oggi ha un uso residuale.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "Sistemi di paging legacy",
+   "Gateway SNPP"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Il protocollo non prevede autenticazione forte e può essere abusato per l'invio di messaggi falsi. Il servizio va disattivato se non in uso.",
+  "recommendations": [
+   "Disabilitare SNPP se non utilizzato.",
+   "Limitare il servizio ai client autorizzati tramite ACL."
+  ],
+  "references": [
+   "RFC 1861"
+  ]
+ },
+ {
+  "port": 445,
+  "protocol": "tcp",
+  "service": "microsoft-ds",
+  "name": "Microsoft Directory Services (SMB over TCP)",
+  "description": "La porta 445 ospita SMB direttamente su TCP, senza il livello NetBIOS, ed e il canale principale per la condivisione file, il trasferimento di stampanti, il Netlogon e le operazioni di Active Directory. Il protocollo è definito nelle specifiche MS-SMB2 e MS-SMB. È il servizio di rete Windows più critico dal punto di vista della sicurezza.",
+  "category": "windows",
+  "risk": "critical",
+  "common_software": [
+   "Windows Server SMB",
+   "Samba",
+   "NAS Synology e QNAP",
+   "Windows 10 e 11"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "nas",
+   "linux-server",
+   "printer",
+   "database-server"
+  ],
+  "notes": "Il worm WannaCry (CVE-2017-0144, EternalBlue) ha sfruttato SMBv1 causando una delle più grandi campagne di ransomware. Altre vulnerabilità come SMBGhost (CVE-2020-0796) e PrintNightmare (sulle stampanti) hanno ribadito la criticità. Gli attacchi di relay NTLM passano spesso da qui.",
+  "recommendations": [
+   "Disabilitare SMBv1 e imporre SMB signing su tutti i sistemi.",
+   "Bloccare la porta 445 in ingresso dalle reti non fidate e dal perimetro Internet.",
+   "Applicare le patch di sicurezza e disabilitare la condivisione non necessaria.",
+   "Monitorare accessi anomali agli share amministrativi come ADMIN$ e IPC$."
+  ],
+  "references": [
+   "MS-SMB",
+   "MS-SMB2",
+   "MS-RPCE"
+  ]
+ },
+ {
+  "port": 464,
+  "protocol": "tcp/udp",
+  "service": "kpasswd",
+  "name": "Kerberos Password Change (kpasswd)",
+  "description": "Il servizio kpasswd, definito nella RFC 3244, permette agli utenti di cambiare la password Kerberos presso il KDC. Su Active Directory la porta 464 gestisce la modifica e l'impostazione delle password Kerberos. È parte integrante del flusso di gestione delle credenziali di dominio.",
+  "category": "security-vpn",
+  "risk": "high",
+  "common_software": [
+   "Microsoft Active Directory",
+   "MIT Kerberos kpasswd",
+   "Heimdal"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server"
+  ],
+  "notes": "Un servizio kpasswd esposto può essere bersaglio di tentativi di reset o di forza bruta sulle password. Le modifiche di password non autorizzate rappresentano un vettore di escalation.",
+  "recommendations": [
+   "Limitare la porta 464 ai client interni e ai controller di dominio.",
+   "Applicare politiche di password robuste e lockout.",
+   "Monitorare gli eventi di cambio password non attesi."
+  ],
+  "references": [
+   "RFC 3244"
+  ]
+ },
+ {
+  "port": 465,
+  "protocol": "tcp",
+  "service": "submissions",
+  "name": "SMTP over TLS (SMTPS, submissions)",
+  "description": "La porta 465 ospita la submission di posta SMTP in modalità implicita TLS, definita in origine per SMTPS e poi registrata come submissions. Il client si connette già cifrato, senza bisogno di STARTTLS. Viene usata dai client di posta per l'invio autenticato.",
+  "category": "email",
+  "risk": "medium",
+  "common_software": [
+   "Postfix",
+   "Exim",
+   "Microsoft Exchange",
+   "Dovecot"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "La cifratura implicita elimina il rischio di downgrade STARTTLS. Un server mal configurato con certificati scaduti o TLS debole espone le credenziali.",
+  "recommendations": [
+   "Usare certificati validi e TLS 1.2 o superiore.",
+   "Richiedere autenticazione SASL per ogni invio.",
+   "Applicare DMARC, DKIM e SPF per l'autenticazione dei messaggi."
+  ],
+  "references": [
+   "RFC 8314",
+   "RFC 8461"
+  ]
+ },
+ {
+  "port": 500,
+  "protocol": "udp",
+  "service": "isakmp",
+  "name": "Internet Security Association and Key Management Protocol (IKE)",
+  "description": "ISAKMP/IKE, definito nelle RFC 2408 e 7296, negozia le associazioni di sicurezza e le chiavi per le VPN IPsec. Sulla porta 500 UDP avviene la fase di scambio delle chiavi. È il punto di ingresso per la maggior parte dei gateway VPN site-to-site e remote-access.",
+  "category": "security-vpn",
+  "risk": "high",
+  "common_software": [
+   "Cisco ASA",
+   "Fortinet FortiGate",
+   "Strongswan",
+   "Libreswan",
+   "Palo Alto GlobalProtect",
+   "OpenVPN (non IKE)"
+  ],
+  "typical_devices": [
+   "firewall",
+   "router",
+   "linux-server"
+  ],
+  "notes": "Vulnerabilità come IKEv1 aggressive mode con chiavi pre-condivise deboli e il fingerprinting dei gateway sono note. Diverse implementazioni IKE hanno avuto vulnerabilità di parsing e di gestione dello stato. La scansione dell'IKE è spesso il primo passo di ricognizione VPN.",
+  "recommendations": [
+   "Preferire IKEv2 e disabilitare IKEv1 aggressive mode.",
+   "Usare certificati o chiavi pre-condivise lunghe e casuali.",
+   "Aggiornare il firmware del gateway e limitare la porta 500 ai peer autorizzati."
+  ],
+  "references": [
+   "RFC 2408",
+   "RFC 2409",
+   "RFC 7296",
+   "RFC 4306"
+  ]
+ },
+ {
+  "port": 502,
+  "protocol": "tcp",
+  "service": "mbap",
+  "name": "Modbus/TCP",
+  "description": "Modbus/TCP e la variante su TCP del protocollo Modbus, usato da decenni per il controllo di PLC, inverter, sensori e sistemi di automazione industriale. La porta 502 trasporta le richieste di lettura e scrittura di registri e bobine. Il protocollo originale non prevede autenticazione ne cifratura.",
+  "category": "iot-camera",
+  "risk": "high",
+  "common_software": [
+   "Schneider Electric Modicon",
+   "Siemens SIMATIC",
+   "Rockwell",
+   "pymodbus",
+   "Modbus Slave"
+  ],
+  "typical_devices": [
+   "iot",
+   "switch",
+   "firewall",
+   "linux-server"
+  ],
+  "notes": "Qualunque client può leggere e scrivere registri di processo senza credenziali, rendendo i dispositivi Modbus esposti un rischio fisico oltre che informatico. Attacchi come Industroyer hanno usato protocolli industriali simili.",
+  "recommendations": [
+   "Isolare i dispositivi Modbus in reti OT con firewall industriali.",
+   "Abilitare il filtraggio delle funzioni di scrittura e restrizioni per IP.",
+   "Monitorare il traffico Modbus con IDS che riconosca le funzioni anomale."
+  ],
+  "references": [
+   "Modbus Application Protocol Specification V1.1b3",
+   "IEC 62443"
+  ]
+ },
+ {
+  "port": 512,
+  "protocol": "tcp",
+  "service": "exec",
+  "name": "rexec (remote process execution)",
+  "description": "Il servizio rexec permette l'esecuzione di comandi su un host remoto dopo l'autenticazione con nome utente e password in chiaro. È uno dei servizi del pacchetto r-services di BSD Unix, storicamente usato per l'amministrazione remota. Oggi è considerato insicuro è obsoleto.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "inetd (legacy)",
+   "BSD rexecd"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Le credenziali viaggiano in chiaro è il servizio non prevede cifratura. Il servizio è spesso bersaglio di forza bruta e la sua presenza indica un sistema molto datato.",
+  "recommendations": [
+   "Disattivare rexec e rimuovere i pacchetti r-services.",
+   "Usare SSH con chiavi e restrizioni di comando."
+  ],
+  "references": []
+ },
+ {
+  "port": 513,
+  "protocol": "tcp",
+  "service": "login",
+  "name": "rlogin (remote login)",
+  "description": "Il servizio rlogin permette di aprire una sessione di terminale su un host remoto, con autenticazione basata sull'host di provenienza tramite i file .rhosts e hosts.equiv. Fa parte dei servizi r-services di BSD Unix. Non e cifrato e si basa su fiducia tra host.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "BSD rlogind (legacy)",
+   "inetd (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "La fiducia tra host basata sull'IP e sul nome, insieme all'assenza di cifratura, consente lo spoofing e l'intercettazione delle sessioni. Il servizio e incluso nelle campagne di scansione e nelle botnet che cercano host legacy.",
+  "recommendations": [
+   "Disattivare rlogin e rimuovere i file .rhosts e hosts.equiv.",
+   "Sostituire il servizio con SSH con autenticazione a chiave."
+  ],
+  "references": []
+ },
+ {
+  "port": 514,
+  "protocol": "tcp/udp",
+  "service": "syslog",
+  "name": "Syslog / rsh (shell)",
+  "description": "Sulla porta 514 UDP opera il protocollo syslog, definito nella RFC 5424, per la raccolta centralizzata dei log di sistema e di rete. Sulla porta 514 TCP il servizio rsh, o shell, permette l'esecuzione di comandi remoti tramite l'autenticazione dei file .rhosts. Il servizio rsh TCP è obsoleto e pericoloso, mentre syslog è ancora molto usato.",
+  "category": "monitoring",
+  "risk": "high",
+  "common_software": [
+   "rsyslog",
+   "syslog-ng",
+   "Cisco IOS",
+   "Linux journald (inoltro)",
+   "Solaris rshd (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "router",
+   "switch",
+   "firewall",
+   "printer",
+   "nas"
+  ],
+  "notes": "Syslog su UDP non garantisce consegna ne integrità e può essere falsificato. Il servizio rsh TCP sfrutta la fiducia tra host ed e incluso nelle scansioni di host vulnerabili. Entrambe le funzioni vanno separate con regole precise.",
+  "recommendations": [
+   "Inoltrare i log tramite TCP o TLS (RFC 5425) per garantire la consegna.",
+   "Disattivare il servizio rsh e rimuovere i file .rhosts.",
+   "Limitare la ricezione syslog agli IP dei dispositivi di log autorizzati."
+  ],
+  "references": [
+   "RFC 5424",
+   "RFC 5425",
+   "RFC 3164"
+  ]
+ },
+ {
+  "port": 515,
+  "protocol": "tcp",
+  "service": "printer",
+  "name": "Line Printer Daemon (LPD)",
+  "description": "LPD, definito nella RFC 1179, e il protocollo storico di stampa in rete usato da molte stampanti e dai sistemi Unix. Il client invia il lavoro di stampa è il server lo accoda sulla stampante. Il protocollo non prevede autenticazione e molte stampanti lo espongono ancora di default.",
+  "category": "printing",
+  "risk": "high",
+  "common_software": [
+   "CUPS (modalita lpd)",
+   "Stampanti di rete HP e Xerox",
+   "BSD lpd",
+   "LPRng"
+  ],
+  "typical_devices": [
+   "printer",
+   "linux-server",
+   "nas"
+  ],
+  "notes": "Il servizio può essere usato per inviare lavori arbitrari, e alcune implementazioni hanno avuto vulnerabilità di overflow. Le stampanti esposte su Internet sono ricercate da botnet e da attacchi di ricognizione.",
+  "recommendations": [
+   "Usare IPP su TLS (porta 631) al posto di LPD.",
+   "Limitare la porta 515 alla rete di stampa interna.",
+   "Aggiornare il firmware delle stampanti e disabilitare i servizi di stampa non usati."
+  ],
+  "references": [
+   "RFC 1179",
+   "RFC 8011"
+  ]
+ },
+ {
+  "port": 517,
+  "protocol": "udp",
+  "service": "talk",
+  "name": "Talk",
+  "description": "Il servizio talk permette a due utenti di avere una conversazione in tempo reale a schermo diviso su un sistema Unix. Il protocollo, nato negli anni Ottanta, usa UDP per l'avvio della sessione e la richiesta di connessione. Oggi e pressoche scomparso.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "talkd (BSD)",
+   "Sistemi Unix storici"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il servizio può rivelare utenti attivi e facilitare lo spam di notifiche. Il demone storico ha avuto vulnerabilità di overflow.",
+  "recommendations": [
+   "Disattivare talkd e ntalkd se non utilizzati.",
+   "Bloccare le porte 517 e 518 dalla rete non fidata."
+  ],
+  "references": []
+ },
+ {
+  "port": 518,
+  "protocol": "udp",
+  "service": "ntalk",
+  "name": "NTalk",
+  "description": "NTalk è una evoluzione del servizio talk con una gestione migliorata della sessione e delle notifiche. Come il predecessore, opera via UDP su sistemi Unix e richiede che entrambi gli utenti siano collegati alla stessa macchina o a macchine con il demone attivo. Oggi e in disuso.",
+  "category": "messaging",
+  "risk": "medium",
+  "common_software": [
+   "ntalkd (BSD)",
+   "Sistemi Unix storici"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Rischi analoghi a talk: divulgazione di utenti attivi e abuso per messaggistica non richiesta.",
+  "recommendations": [
+   "Disattivare ntalkd.",
+   "Bloccare la porta 518 UDP sul perimetro."
+  ],
+  "references": []
+ },
+ {
+  "port": 520,
+  "protocol": "udp",
+  "service": "rip",
+  "name": "Routing Information Protocol",
+  "description": "RIP, definito nelle RFC 2453 e 2080, e un protocollo di routing a vettore di distanza che scambia le rotte tra router vicini ogni 30 secondi. È semplice ma poco scalabile, limitato a 15 salti, e oggi sostituito da OSPF e IS-IS. Il traffico avviene su UDP porta 520.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Quagga",
+   "FRRouting",
+   "BIRD",
+   "Cisco IOS (RIP)",
+   "MikroTik"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "firewall",
+   "linux-server"
+  ],
+  "notes": "Le versioni di RIP senza autenticazione permettono di iniettare rotte false e di dirottare il traffico. RIPv2 supporta l'autenticazione MD5 o SHA, che va sempre attivata.",
+  "recommendations": [
+   "Usare RIPv2 con autenticazione SHA o preferire OSPF/IS-IS con autenticazione.",
+   "Filtrare gli annunci in ingresso e uscita sulle interfacce.",
+   "Limitare RIP alle sole interfacce di routing interne."
+  ],
+  "references": [
+   "RFC 2453",
+   "RFC 2082",
+   "RFC 2080"
+  ]
+ },
+ {
+  "port": 521,
+  "protocol": "udp",
+  "service": "ripng",
+  "name": "RIPng for IPv6",
+  "description": "RIPng, definito nella RFC 2080, e la versione di RIP per IPv6 che scambia le rotte tra router su reti IPv6. Usa UDP sulla porta 521 e il multicast ff02::9 per gli annunci. Ha caratteristiche simili a RIP ma e meno diffuso.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "FRRouting",
+   "Quagga",
+   "Cisco IOS",
+   "MikroTik"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "firewall"
+  ],
+  "notes": "Come RIP, non prevede autenticazione nativa in alcune implementazioni e può essere usato per iniettare rotte IPv6 false.",
+  "recommendations": [
+   "Usare IPsec o autenticazione del protocollo per gli annunci RIPng dove supportato.",
+   "Limitare il traffico RIPng alle interfacce interne."
+  ],
+  "references": [
+   "RFC 2080"
+  ]
+ },
+ {
+  "port": 523,
+  "protocol": "tcp/udp",
+  "service": "ibm-db2",
+  "name": "IBM Db2 server",
+  "description": "La porta 523 ospita il servizio di rete del database IBM Db2 per le connessioni dei client e delle applicazioni. Il protocollo DRDA su TCP consente l'accesso remoto ai database. Il servizio e centrale in molte infrastrutture enterprise e mainframe.",
+  "category": "database",
+  "risk": "high",
+  "common_software": [
+   "IBM Db2",
+   "IBM Db2 Connect",
+   "Db2 for z/OS"
+  ],
+  "typical_devices": [
+   "database-server",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Le istanze Db2 esposte senza cifratura e con account di default sono bersaglio frequente. Vulnerabilità di escalation e di bypass dell'autenticazione sono state corrette in versioni successive.",
+  "recommendations": [
+   "Abilitare SSL/TLS per le connessioni Db2 e disabilitare l'autenticazione debole.",
+   "Limitare l'accesso alla porta 523 ai soli client applicativi autorizzati.",
+   "Applicare le patch di sicurezza IBM e rivedere i privilegi degli account."
+  ],
+  "references": [
+   "DRDA (The Open Group)"
+  ]
+ },
+ {
+  "port": 524,
+  "protocol": "tcp/udp",
+  "service": "ncp",
+  "name": "NetWare Core Protocol",
+  "description": "NCP è il protocollo principale di Novell NetWare per l'accesso a file, stampa e servizi di directory. La porta 524 gestisce le richieste dei client verso i server NetWare. Il protocollo è oggi quasi scomparso, ma sopravvive in ambienti legacy e in Open Enterprise Server.",
+  "category": "file-transfer",
+  "risk": "high",
+  "common_software": [
+   "Novell NetWare",
+   "Open Enterprise Server (OES)",
+   "Client NetWare"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas",
+   "windows-pc"
+  ],
+  "notes": "Le versioni storiche di NCP hanno avuto problemi di autenticazione e di controllo degli accessi. Molti server NetWare non ricevono più' patch di sicurezza.",
+  "recommendations": [
+   "Dismettere NetWare o isolarlo in una rete dedicata.",
+   "Migrare le condivisioni file verso SMB con firma e autenticazione moderna."
+  ],
+  "references": []
+ },
+ {
+  "port": 525,
+  "protocol": "udp",
+  "service": "timed",
+  "name": "Timeserver (timed)",
+  "description": "Il servizio timed di Berkeley sincronizzava l'orologio delle macchine Unix in una rete locale con un algoritmo a consenso. È stato sostituito da NTP. Su sistemi moderni non ha utilizzo pratico.",
+  "category": "other",
+  "risk": "low",
+  "common_software": [
+   "timed (BSD, legacy)"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il servizio non autenticato permette di alterare l'ora di sistema di un gruppo di macchine. Va disattivato e sostituito con NTP autenticato.",
+  "recommendations": [
+   "Disattivare timed e usare chrony o ntpd con autenticazione.",
+   "Bloccare la porta 525 UDP."
+  ],
+  "references": []
+ },
+ {
+  "port": 530,
+  "protocol": "tcp/udp",
+  "service": "rpc",
+  "name": "RPC (Courier)",
+  "description": "La porta 530 ospita il servizio RPC Courier, usato da applicazioni basate sul protocollo Xerox Courier e da alcuni sistemi di messaggistica legacy. Il servizio e raramente utilizzato oggi.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Xerox Courier (legacy)",
+   "Applicazioni RPC storiche"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "printer"
+  ],
+  "notes": "Servizi RPC non documentati sono spesso non autenticati e possono avere vulnerabilità di parsing. Vanno disattivati se non sono strettamente necessari.",
+  "recommendations": [
+   "Disattivare il servizio se non richiesto.",
+   "Filtrare la porta 530 dalla rete non fidata."
+  ],
+  "references": []
+ },
+ {
+  "port": 540,
+  "protocol": "tcp",
+  "service": "uucp",
+  "name": "UUCP Daemon",
+  "description": "UUCP (Unix to Unix Copy) era il sistema storico di trasferimento file e posta tra sistemi Unix tramite connessioni dial-up o di rete. Il demone uucpd offriva l'accesso UUCP su TCP. Il protocollo è obsoleto e non e più usato.",
+  "category": "file-transfer",
+  "risk": "medium",
+  "common_software": [
+   "uucpd (legacy)",
+   "Taylor UUCP",
+   "Sistemi Unix storici"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il servizio prevede autenticazione debole e trasferimenti in chiaro. Va considerato una superficie di attacco di un sistema molto datato.",
+  "recommendations": [
+   "Disattivare uucpd e rimuovere i pacchetti UUCP.",
+   "Usare SFTP o rsync su SSH per i trasferimenti file."
+  ],
+  "references": []
+ },
+ {
+  "port": 543,
+  "protocol": "tcp",
+  "service": "klogin",
+  "name": "Kerberos login (klogin)",
+  "description": "Il servizio klogin fornisce un login remoto autenticato con ticket Kerberos, in alternativa a rlogin. Fa parte della famiglia dei servizi Kerberos per le sessioni Unix. Oggi e sostituito da SSH con GSSAPI.",
+  "category": "remote-access",
+  "risk": "medium",
+  "common_software": [
+   "MIT Kerberos (klogind)",
+   "Heimdal"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il servizio richiede Kerberos correttamente configurato, ma le implementazioni legacy possono avere vulnerabilità di gestione dei ticket e di cifratura debole.",
+  "recommendations": [
+   "Usare SSH con GSSAPI al posto di klogin.",
+   "Disattivare il servizio se non indispensabile."
+  ],
+  "references": [
+   "RFC 4120"
+  ]
+ },
+ {
+  "port": 544,
+  "protocol": "tcp",
+  "service": "kshell",
+  "name": "Kerberos shell (kshell)",
+  "description": "Il servizio kshell esegue comandi remoti dopo l'autenticazione Kerberos, come l'equivalente sicuro del vecchio rsh. Fa parte della famiglia di servizi Kerberos Unix e non e più raccomandato. L'uso moderno passa per SSH con GSSAPI.",
+  "category": "remote-access",
+  "risk": "medium",
+  "common_software": [
+   "MIT Kerberos (kshd)",
+   "Heimdal"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il rischio dipende dalla correttezza dell'infrastruttura Kerberos. Le implementazioni datate possono essere vulnerabili a errori di gestione dei ticket.",
+  "recommendations": [
+   "Disattivare kshell e usare SSH con GSSAPI.",
+   "Verificare la configurazione di Kerberos e la cifratura dei ticket."
+  ],
+  "references": [
+   "RFC 4120"
+  ]
+ },
+ {
+  "port": 546,
+  "protocol": "udp",
+  "service": "dhcpv6-client",
+  "name": "DHCPv6 client",
+  "description": "La porta 546 è la porta dei client DHCPv6, che ricevono dal server la configurazione IPv6 come indirizzi, prefissi e server DNS. Il protocollo è definito nella RFC 8415 e usa multicast verso ff02::1:2 per le richieste. È il corrispettivo IPv6 di bootpc.",
+  "category": "network-infrastructure",
+  "risk": "low",
+  "common_software": [
+   "dhcpcd",
+   "systemd-networkd",
+   "Windows DHCPv6 Client",
+   "NetworkManager"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "mac",
+   "smartphone",
+   "iot"
+  ],
+  "notes": "Come il DHCP IPv4, anche il DHCPv6 è esposto a server rogue che forniscono configurazioni false. Le contromisure sono le stesse: RA Guard e DHCPv6 Guard sugli switch.",
+  "recommendations": [
+   "Abilitare RA Guard e DHCPv6 Guard sugli switch di accesso.",
+   "Usare SEND o altre protezioni dove supportato."
+  ],
+  "references": [
+   "RFC 8415"
+  ]
+ },
+ {
+  "port": 547,
+  "protocol": "udp",
+  "service": "dhcpv6-server",
+  "name": "DHCPv6 server",
+  "description": "La porta 547 ospita il server DHCPv6, che assegna indirizzi IPv6, prefissi e opzioni ai client su reti IPv6. Il protocollo è definito nella RFC 8415 e lavora in coppia con la porta 546 dei client.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "ISC Kea",
+   "ISC DHCP",
+   "dnsmasq",
+   "Windows DHCP Server"
+  ],
+  "typical_devices": [
+   "router",
+   "firewall",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Un server DHCPv6 non autorizzato può sostituire il DNS o il gateway dei client IPv6. La configurazione va protetta con DHCPv6 Guard sugli switch.",
+  "recommendations": [
+   "Abilitare DHCPv6 Guard sugli switch.",
+   "Autorizzare solo i server DHCPv6 legittimi e monitorarne le assegnazioni."
+  ],
+  "references": [
+   "RFC 8415"
+  ]
+ },
+ {
+  "port": 548,
+  "protocol": "tcp",
+  "service": "afpovertcp",
+  "name": "Apple Filing Protocol over TCP",
+  "description": "AFP over TCP consente a macOS e ai client Apple di accedere a condivisioni di file tramite il protocollo AFP. Il servizio è stato dismesso da Apple a favore di SMB ed è stato rimosso nelle versioni recenti di macOS. Sulle installazioni legacy compare ancora su NAS e server Apple.",
+  "category": "file-transfer",
+  "risk": "high",
+  "common_software": [
+   "Apple Filing Protocol (AFP)",
+   "Netatalk",
+   "NAS Synology (legacy)"
+  ],
+  "typical_devices": [
+   "mac",
+   "nas",
+   "linux-server"
+  ],
+  "notes": "AFP ha subito vulnerabilità di autenticazione e non riceve più aggiornamenti sulle piattaforme Apple. Netatalk e implementazioni open source sono spesso bersaglio di exploit noti.",
+  "recommendations": [
+   "Migrare le condivisioni verso SMB 3 con firma e cifratura.",
+   "Disattivare AFP sui sistemi che non lo richiedono.",
+   "Applicare patch su Netatalk e limitare l'accesso alla rete locale."
+  ],
+  "references": []
+ },
+ {
+  "port": 554,
+  "protocol": "tcp/udp",
+  "service": "rtsp",
+  "name": "Real Time Streaming Protocol",
+  "description": "RTSP, definito nella RFC 7826, e il protocollo di controllo che avvia, ferma e gestisce flussi multimediali in tempo reale. Lo streaming vero e proprio usa RTP su porte dinamiche. È molto diffuso nelle telecamere IP, nei DVR e nei servizi video.",
+  "category": "media-streaming",
+  "risk": "high",
+  "common_software": [
+   "VLC",
+   "Live555",
+   "GStreamer",
+   "Hikvision",
+   "Dahua",
+   "Axis",
+   "Reolink"
+  ],
+  "typical_devices": [
+   "ip-camera",
+   "nas",
+   "smart-tv",
+   "linux-server",
+   "router"
+  ],
+  "notes": "Numerose telecamere IP hanno vulnerabilità di autenticazione e di overflow nel parser RTSP, e molte sono esposte su Internet con credenziali di default. La botnet Mirai ha sfruttato telecamere con RTSP e Telnet vulnerabili.",
+  "recommendations": [
+   "Cambiare le credenziali di default e abilitare l'autenticazione digest o RTSP su TLS (RTSPS, porta 322).",
+   "Segmentare le telecamere in una VLAN dedicata senza accesso a Internet.",
+   "Aggiornare il firmware e disabilitare i servizi non necessari come Telnet e UPnP."
+  ],
+  "references": [
+   "RFC 7826",
+   "RFC 2326",
+   "RFC 3550"
+  ]
+ },
+ {
+  "port": 563,
+  "protocol": "tcp/udp",
+  "service": "nntps",
+  "name": "NNTP over TLS (NNTPS)",
+  "description": "NNTPS è il protocollo NNTP incapsulato in TLS sulla porta 563, che protegge le connessioni tra client e server di newsgroup. Viene usato da client moderni per accedere ai newsgroup in modo sicuro. Come NNTP, oggi e in uso in nicchie tecniche.",
+  "category": "messaging",
+  "risk": "low",
+  "common_software": [
+   "INN",
+   "Leafnode",
+   "Newsreader moderni (Thunderbird, Gnus)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "La cifratura elimina i rischi di intercettazione. Restano importanti l'autenticazione dei client e la gestione dei certificati.",
+  "recommendations": [
+   "Usare certificati validi e TLS 1.2 o superiore.",
+   "Richiedere autenticazione per la lettura e la pubblicazione."
+  ],
+  "references": [
+   "RFC 4642",
+   "RFC 3977"
+  ]
+ },
+ {
+  "port": 587,
+  "protocol": "tcp",
+  "service": "submission",
+  "name": "Mail Message Submission (SMTP submission)",
+  "description": "La porta 587 è la porta di submission SMTP definita nella RFC 6409, usata dai client di posta per inviare messaggi al server di uscita con autenticazione. Di norma richiede STARTTLS e autenticazione SASL. È la porta raccomandata al posto della 25 per l'invio dai client.",
+  "category": "email",
+  "risk": "medium",
+  "common_software": [
+   "Postfix",
+   "Exim",
+   "Microsoft Exchange",
+   "Dovecot",
+   "Sendmail"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server",
+   "windows-pc"
+  ],
+  "notes": "Un server submission senza autenticazione obbligatoria o senza STARTTLS può essere abusato per spam. Attacchi di forza bruta sulle credenziali SMTP sono molto comuni.",
+  "recommendations": [
+   "Richiedere STARTTLS e autenticazione SASL per ogni connessione.",
+   "Applicare rate limiting e blocco automatico su tentativi di login ripetuti.",
+   "Configurare SPF, DKIM e DMARC per i domini inviati."
+  ],
+  "references": [
+   "RFC 6409",
+   "RFC 3207",
+   "RFC 4954"
+  ]
+ },
+ {
+  "port": 593,
+  "protocol": "tcp/udp",
+  "service": "http-rpc-epmap",
+  "name": "HTTP RPC Ep Map",
+  "description": "La porta 593 ospita il servizio RPC over HTTP di Microsoft, che consente di incapsulare le chiamate RPC nel traffico HTTP. Viene usato da Exchange e da altri servizi aziendali per attraversare firewall. È il canale HTTP equivalente dell'Endpoint Mapper.",
+  "category": "windows",
+  "risk": "high",
+  "common_software": [
+   "Microsoft Exchange",
+   "Windows RPC over HTTP",
+   "IIS"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "mail-server",
+   "web-server"
+  ],
+  "notes": "Esporre RPC su HTTP amplia la superficie di attacco perché consente l'accesso a servizi RPC da Internet. Vulnerabilità di Exchange e di RPC hanno avuto impatti rilevanti.",
+  "recommendations": [
+   "Non esporre RPC over HTTP su Internet senza VPN o reverse proxy dedicato.",
+   "Applicare le patch di Exchange e IIS con regolarità.",
+   "Limitare le connessioni alle sorgenti autorizzate."
+  ],
+  "references": [
+   "MS-RPCH"
+  ]
+ },
+ {
+  "port": 623,
+  "protocol": "udp",
+  "service": "asf-rmcp",
+  "name": "IPMI / RMCP (ASF-RMCP)",
+  "description": "La porta 623 ospita il protocollo RMCP per la gestione out-of-band di server tramite IPMI. Consente di accendere, spegnere e monitorare l'hardware anche quando il sistema operativo e fermo. Le implementazioni dei BMC di server come Dell iDRAC, HP iLO e Supermicro usano questa porta.",
+  "category": "monitoring",
+  "risk": "high",
+  "common_software": [
+   "IPMI 2.0",
+   "Dell iDRAC",
+   "HP iLO",
+   "Supermicro IPMI",
+   "ipmitool"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "database-server",
+   "web-server",
+   "nas"
+  ],
+  "notes": "IPMI 2.0 ha una vulnerabilità di autenticazione RAKP che consente di recuperare hash delle password (CVE-2013-4786). Un BMC esposto offre controllo completo sull'hardware.",
+  "recommendations": [
+   "Isolare le interfacce BMC su una rete di gestione dedicata.",
+   "Cambiare le password di default e disabilitare IPMI over LAN se non usato.",
+   "Aggiornare il firmware del BMC e usare account con privilegi minimi."
+  ],
+  "references": [
+   "RFC 4006"
+  ]
+ },
+ {
+  "port": 631,
+  "protocol": "tcp/udp",
+  "service": "ipp",
+  "name": "Internet Printing Protocol (CUPS)",
+  "description": "IPP, definito nelle RFC 8010 e 8011, e il protocollo moderno di stampa in rete basato su HTTP. CUPS, il sistema di stampa di Linux e macOS, lo usa per gestire code e lavori di stampa. Le stampanti moderne lo espongono di default sulla porta 631.",
+  "category": "printing",
+  "risk": "high",
+  "common_software": [
+   "CUPS",
+   "Stampanti HP, Brother e Epson",
+   "macOS Printing System",
+   "Windows IPP Class Driver"
+  ],
+  "typical_devices": [
+   "printer",
+   "linux-server",
+   "mac",
+   "nas"
+  ],
+  "notes": "Le versioni vecchie di CUPS hanno avuto vulnerabilità critiche (CVE-2024-47176 e CVE-2024-47076 nei componenti cups-browsed) che permettono l'esecuzione remota di codice su host con la stampa in rete abilitata. Le stampanti esposte su Internet sono bersaglio di scansioni.",
+  "recommendations": [
+   "Aggiornare CUPS e disabilitare cups-browsed se non serve la scoperta automatica.",
+   "Limitare la porta 631 alla rete di stampa e disabilitare l'accesso remoto all'interfaccia web.",
+   "Usare IPP su TLS con certificati validi."
+  ],
+  "references": [
+   "RFC 8010",
+   "RFC 8011"
+  ]
+ },
+ {
+  "port": 636,
+  "protocol": "tcp/udp",
+  "service": "ldaps",
+  "name": "LDAP over TLS (LDAPS)",
+  "description": "LDAPS e LDAP incapsulato in TLS sulla porta 636, con cifratura implicita fin dalla connessione iniziale. Protegge credenziali e dati della directory durante le operazioni di autenticazione e di ricerca. È la modalità raccomandata per Active Directory e OpenLDAP.",
+  "category": "directory",
+  "risk": "medium",
+  "common_software": [
+   "Microsoft Active Directory",
+   "OpenLDAP",
+   "389 Directory Server",
+   "FreeIPA"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "database-server",
+   "nas"
+  ],
+  "notes": "Il rischio residuo riguarda certificati non validi, TLS legacy e la fiducia errata in CA interne. Gli attacchi di downgrade e di interception sono mitigati da certificati corretti e da channel binding.",
+  "recommendations": [
+   "Usare certificati di una PKI interna con revoca attiva.",
+   "Disabilitare TLS 1.0 e 1.1 e impostare cifrari moderni.",
+   "Verificare che i client controllino la catena e il nome host del certificato."
+  ],
+  "references": [
+   "RFC 4511",
+   "RFC 8314"
+  ]
+ },
+ {
+  "port": 639,
+  "protocol": "tcp",
+  "service": "msdp",
+  "name": "Multicast Source Discovery Protocol",
+  "description": "MSDP, definito nella RFC 3618, permette ai router PIM-SM di scambiarsi le informazioni sulle sorgenti multicast tra domini diversi. Viene usato soprattutto nelle reti di trasmissione multicast e negli ambienti ISP. La porta 639 e riservata per la sessione TCP tra peer MSDP.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Cisco IOS",
+   "Juniper Junos",
+   "FRRouting",
+   "Quagga"
+  ],
+  "typical_devices": [
+   "router",
+   "switch"
+  ],
+  "notes": "Sessioni MSDP non autenticate possono consentire l'iniezione di sorgenti multicast false. Le sessioni devono essere protette con password o TCP-AO.",
+  "recommendations": [
+   "Configurare l'autenticazione MD5 o TCP-AO sulle sessioni MSDP.",
+   "Filtrare le sorgenti annunciate con prefix list."
+  ],
+  "references": [
+   "RFC 3618"
+  ]
+ },
+ {
+  "port": 646,
+  "protocol": "tcp/udp",
+  "service": "ldp",
+  "name": "Label Distribution Protocol (LDP)",
+  "description": "LDP, definito nella RFC 5036, distribuisce le etichette MPLS tra router di una rete di trasporto. Le sessioni di scoperta usano UDP sulla porta 646 e quelle di sessione TCP sulla stessa porta. È il meccanismo che costruisce i percorsi label-switched in molte reti ISP.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "Cisco IOS XR",
+   "Juniper Junos",
+   "FRRouting",
+   "Nokia SR OS"
+  ],
+  "typical_devices": [
+   "router",
+   "switch"
+  ],
+  "notes": "Sessioni LDP non protette permettono la manipolazione dei percorsi MPLS e la creazione di sessioni false. Le sessioni devono essere autenticate con MD5 o TCP-AO.",
+  "recommendations": [
+   "Configurare l'autenticazione MD5 sulle sessioni LDP tra peer.",
+   "Limitare la scoperta LDP alle interfacce di backbone fidate."
+  ],
+  "references": [
+   "RFC 5036",
+   "RFC 5920"
+  ]
+ },
+ {
+  "port": 647,
+  "protocol": "tcp",
+  "service": "dhcp-failover",
+  "name": "DHCP Failover Protocol",
+  "description": "Il protocollo DHCP failover, definito nella RFC 7031, consente a due server DHCP di condividere lo stato delle assegnazioni per garantire la continuita del servizio. Usa TCP sulla porta 647 per scambiare aggiornamenti di lease. Migliora la disponibilità senza duplicare gli indirizzi assegnati.",
+  "category": "network-infrastructure",
+  "risk": "medium",
+  "common_software": [
+   "ISC DHCP",
+   "Windows DHCP Server"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "router"
+  ],
+  "notes": "Una sessione di failover non autenticata può permettere a un attaccante di sostituire lo stato dei lease. Va configurata con segreto condiviso e TLS quando disponibile.",
+  "recommendations": [
+   "Usare una chiave segreta per il failover e limitare la porta 647 ai server partner.",
+   "Monitorare le differenze di stato tra i server DHCP."
+  ],
+  "references": [
+   "RFC 7031"
+  ]
+ },
+ {
+  "port": 660,
+  "protocol": "tcp",
+  "service": "mac-srvr-admin",
+  "name": "MacOS Server administration",
+  "description": "La porta 660 era usata dagli strumenti di amministrazione di macOS Server per la gestione remota dei servizi. Il protocollo e legato alle versioni server di Apple è oggi è stato dismesso insieme a macOS Server. Compare solo su installazioni legacy.",
+  "category": "other",
+  "risk": "medium",
+  "common_software": [
+   "macOS Server (legacy)",
+   "Apple Server Admin"
+  ],
+  "typical_devices": [
+   "mac",
+   "linux-server"
+  ],
+  "notes": "Interfacce di amministrazione legacy possono avere vulnerabilità non più corrette. Vanno disattivate e i sistemi aggiornati o dismessi.",
+  "recommendations": [
+   "Disattivare l'amministrazione remota legacy su macOS Server.",
+   "Limitare la porta 660 alla rete di gestione."
+  ],
+  "references": []
+ },
+ {
+  "port": 666,
+  "protocol": "tcp/udp",
+  "service": "doom",
+  "name": "Doom (id Software) / Mdqs",
+  "description": "La porta 666 è nota per il gioco Doom di id Software, che la usava per le partite multiplayer in rete, e per il servizio Mdqs. La porta è anche diventata famosa come porta di backdoor usata da alcuni trojan. Il significato dipende dal contesto applicativo.",
+  "category": "gaming",
+  "risk": "medium",
+  "common_software": [
+   "Doom (id Software)",
+   "Mdqs",
+   "Trojan storici come Attack FTP"
+  ],
+  "typical_devices": [
+   "windows-pc",
+   "linux-server",
+   "game-console"
+  ],
+  "notes": "Una porta 666 in ascolto su un host non di gioco va considerata sospetta: diversi trojan la usano per il controllo remoto. Il controllo della presenza di processi inattesi è necessario.",
+  "recommendations": [
+   "Verificare quale processo risponde sulla porta 666 con netstat o ss.",
+   "Bloccare la porta se non serve a un gioco o a un servizio noto.",
+   "Eseguire una scansione antimalware se il processo non e riconosciuto."
+  ],
+  "references": []
+ },
+ {
+  "port": 700,
+  "protocol": "tcp",
+  "service": "epp",
+  "name": "Extensible Provisioning Protocol",
+  "description": "EPP, definito nella RFC 5730, e il protocollo XML usato dai registrar di domini per comunicare con i registri per registrazione, rinnovo e trasferimento dei domini. Opera su TCP con TLS. Non e destinato al pubblico ma a sistemi autorizzati.",
+  "category": "name-resolution",
+  "risk": "high",
+  "common_software": [
+   "Registri di dominio",
+   "Software registrar"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "EPP gestisce operazioni di alto impatto come trasferimenti e modifiche di proprietà. L'accesso non autorizzato può portare al dirottamento di domini. Le credenziali e i certificati devono essere protetti.",
+  "recommendations": [
+   "Limitare la porta 700 ai soli IP registrati presso il registro.",
+   "Usare certificati client e password di sessione robuste.",
+   "Monitorare le operazioni di trasferimento e le modifiche di nameserver."
+  ],
+  "references": [
+   "RFC 5730",
+   "RFC 5734"
+  ]
+ },
+ {
+  "port": 705,
+  "protocol": "tcp",
+  "service": "agentx",
+  "name": "AgentX",
+  "description": "AgentX, definito nella RFC 2741, permette a subagent SNMP di collegarsi a un master agent comune per estendere la MIB in modo standard. È il successore di SMUX nella gestione modulare dell'agente SNMP. È usato da Net-SNMP e da altri agenti di rete.",
+  "category": "monitoring",
+  "risk": "medium",
+  "common_software": [
+   "Net-SNMP",
+   "Cisco IOS",
+   "Sistemi di monitoraggio"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "router",
+   "switch",
+   "nas"
+  ],
+  "notes": "Il protocollo non autenticato espone la modifica della MIB a subagent non fidati. Va limitato a socket locali o a connessioni fidate.",
+  "recommendations": [
+   "Limitare AgentX a socket Unix locali o a connessioni fidate.",
+   "Usare SNMPv3 per le comunicazioni esterne."
+  ],
+  "references": [
+   "RFC 2741"
+  ]
+ },
+ {
+  "port": 749,
+  "protocol": "tcp/udp",
+  "service": "kerberos-adm",
+  "name": "Kerberos administration",
+  "description": "La porta 749 ospita il servizio di amministrazione Kerberos per la gestione dei principal e delle policy nel KDC. Permette di creare, modificare e cancellare utenti e chiavi. È un servizio altamente privilegiato e va protetto come il KDC stesso.",
+  "category": "security-vpn",
+  "risk": "critical",
+  "common_software": [
+   "MIT Kerberos kadmind",
+   "Heimdal",
+   "Microsoft Active Directory (interfaccia SAMR)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "database-server"
+  ],
+  "notes": "Un accesso non autorizzato a kadmind consente di alterare le chiavi di tutti i principal, con compromissione totale del realm. Vulnerabilità nei demoni di amministrazione Kerberos sono state corrette in passato.",
+  "recommendations": [
+   "Limitare la porta 749 a un host di amministrazione dedicato.",
+   "Usare autenticazione forte per il KDC admin e log dettagliati.",
+   "Tenere aggiornato kadmind e applicare la segmentazione del realm."
+  ],
+  "references": [
+   "RFC 4120"
+  ]
+ },
+ {
+  "port": 750,
+  "protocol": "tcp/udp",
+  "service": "kerberos-iv",
+  "name": "Kerberos version IV",
+  "description": "La porta 750 era usata dalla versione 4 del protocollo Kerberos, oggi superata da Kerberos 5. La versione IV usa crittografia DES e ha limiti strutturali. Compare solo in installazioni molto datate.",
+  "category": "security-vpn",
+  "risk": "high",
+  "common_software": [
+   "Kerberos IV (legacy)",
+   "MIT Kerberos v4 (obsoleto)"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Kerberos IV utilizza DES e non è considerato sicuro. Le implementazioni legacy vanno dismesse e sostituite con Kerberos 5.",
+  "recommendations": [
+   "Dismettere Kerberos IV e migrare a Kerberos 5 con AES.",
+   "Bloccare la porta 750 dalle reti non fidate."
+  ],
+  "references": []
+ },
+ {
+  "port": 754,
+  "protocol": "tcp",
+  "service": "krb5_prop",
+  "name": "Kerberos slave propagation",
+  "description": "La porta 754 è usata dal servizio krb5_prop per propagare il database Kerberos dal KDC master ai KDC replica. Il trasferimento del database contiene le chiavi di tutti i principal. È un canale altamente sensibile.",
+  "category": "security-vpn",
+  "risk": "critical",
+  "common_software": [
+   "MIT Kerberos kpropd",
+   "Heimdal"
+  ],
+  "typical_devices": [
+   "linux-server"
+  ],
+  "notes": "Il database propagato contiene le chiavi di cifratura dei principal. Un accesso non autorizzato a questo canale equivale alla compromissione completa del realm.",
+  "recommendations": [
+   "Limitare la porta 754 al solo KDC master e ai KDC replica.",
+   "Cifrare e firmare il database propagato e usare host dedicati."
+  ],
+  "references": [
+   "RFC 4120"
+  ]
+ },
+ {
+  "port": 783,
+  "protocol": "tcp",
+  "service": "spamd",
+  "name": "SpamAssassin spamd",
+  "description": "La porta 783 ospita il demone spamd di SpamAssassin, che riceve messaggi da analizzare tramite il protocollo spamc. Il servizio restituisce il punteggio di spam e può modificare l'intestazione dei messaggi. È usato da molti server di posta Unix.",
+  "category": "email",
+  "risk": "medium",
+  "common_software": [
+   "SpamAssassin",
+   "spamc",
+   "Rspamd (compatibile)"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server"
+  ],
+  "notes": "Un demone spamd esposto può essere sfruttato per consumare risorse CPU. Le versioni vecchie hanno avuto vulnerabilità di parsing dei messaggi.",
+  "recommendations": [
+   "Limitare spamd all'interfaccia locale o alla rete del server di posta.",
+   "Mantenere aggiornato SpamAssassin e le regole."
+  ],
+  "references": []
+ },
+ {
+  "port": 830,
+  "protocol": "tcp",
+  "service": "netconf-ssh",
+  "name": "NETCONF over SSH",
+  "description": "NETCONF over SSH, definito nella RFC 6242, permette di configurare apparati di rete con il protocollo NETCONF tramite una sessione SSH. È usato dagli strumenti di automazione moderni per router e switch. La porta 830 è la porta standard IANA per il sottosistema NETCONF.",
+  "category": "remote-access",
+  "risk": "high",
+  "common_software": [
+   "Juniper Junos",
+   "Cisco IOS XE",
+   "OpenConfig",
+   "Ansible NETCONF",
+   "ncclient"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "firewall"
+  ],
+  "notes": "NETCONF da solo non è un rischio se protetto da SSH. Un accesso non autorizzato consente la modifica completa della configurazione dell'apparato, quindi va trattato come un servizio amministrativo critico.",
+  "recommendations": [
+   "Usare chiavi SSH e account con privilegi limitati per la sessione NETCONF.",
+   "Limitare la porta 830 alla rete di gestione e alle stazioni di automazione.",
+   "Registrare e monitorare le modifiche di configurazione via NETCONF."
+  ],
+  "references": [
+   "RFC 6242",
+   "RFC 6241"
+  ]
+ },
+ {
+  "port": 853,
+  "protocol": "tcp/udp",
+  "service": "domain-s",
+  "name": "DNS over TLS / DNS over DTLS",
+  "description": "La porta 853 ospita DNS cifrato con TLS (DoT, RFC 7858) e con DTLS (RFC 8094). Permette ai client di inviare query DNS senza esporle in chiaro alla rete. È usata da resolver privati e da dispositivi che vogliono proteggere la privacy DNS.",
+  "category": "name-resolution",
+  "risk": "low",
+  "common_software": [
+   "Unbound",
+   "Knot Resolver",
+   "BIND",
+   "Stubby",
+   "systemd-resolved",
+   "Android Private DNS"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "smartphone",
+   "router",
+   "firewall"
+  ],
+  "notes": "DoT migliora la riservatezza ma non sostituisce DNSSEC per l'integrità delle risposte. Un resolver DoT aperto può comunque essere abusato per amplificazione o per aggirare controlli di filtraggio.",
+  "recommendations": [
+   "Abilitare DoT con certificati validi e DNSSEC sul resolver.",
+   "Limitare l'accesso ai client della propria rete.",
+   "Monitorare la presenza di DoT non autorizzato come elusione dei controlli DNS."
+  ],
+  "references": [
+   "RFC 7858",
+   "RFC 8094",
+   "RFC 9250"
+  ]
+ },
+ {
+  "port": 873,
+  "protocol": "tcp",
+  "service": "rsync",
+  "name": "rsync file transfer",
+  "description": "Rsync, definito dal progetto rsync, trasferisce file in modo incrementale sincronizzando solo le differenze. Sulla porta 873 opera il demone rsyncd che espone moduli di condivisione con autenticazione propria. È molto usato per backup e mirror di repository.",
+  "category": "file-transfer",
+  "risk": "high",
+  "common_software": [
+   "rsync",
+   "rsyncd",
+   "Synology Hyper Backup",
+   "Mirror di distribuzioni Linux"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas",
+   "web-server",
+   "database-server"
+  ],
+  "notes": "Un modulo rsyncd senza autenticazione espone file in lettura o scrittura. Le configurazioni errate hanno esposto grandi quantità di dati su Internet. Il traffico non e cifrato a meno di usare SSH.",
+  "recommendations": [
+   "Richiedere autenticazione per ogni modulo e limitare le sorgenti con hosts allow.",
+   "Usare rsync su SSH invece del demone diretto quando possibile.",
+   "Impostare moduli in sola lettura se non servono scritture."
+  ],
+  "references": []
+ },
+ {
+  "port": 901,
+  "protocol": "tcp",
+  "service": "samba-swat",
+  "name": "Samba Web Administration Tool (SWAT)",
+  "description": "SWAT e l'interfaccia web storica di Samba per configurare il server di file e stampa. Ascolta sulla porta 901 e richiede autenticazione amministrativa. È stata sostituita da strumenti moderni e da file di configurazione diretti.",
+  "category": "windows",
+  "risk": "high",
+  "common_software": [
+   "Samba (SWAT)",
+   "xinetd (legacy)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "nas"
+  ],
+  "notes": "SWAT trasmette credenziali amministrative e consente di modificare la configurazione di Samba. Un'istanza esposta rappresenta un rischio critico, specialmente su NAS.",
+  "recommendations": [
+   "Disattivare SWAT e usare la configurazione via file o strumenti moderni.",
+   "Limitare la porta 901 alla rete di amministrazione.",
+   "Mantenere Samba aggiornato."
+  ],
+  "references": []
+ },
+ {
+  "port": 902,
+  "protocol": "tcp/udp",
+  "service": "vmware-auth",
+  "name": "VMware Server Authentication",
+  "description": "La porta 902 ospita il servizio di autenticazione e il canale di gestione di VMware ESXi e VMware Server. Il client vSphere e gli strumenti di gestione usano questo canale per operazioni sulle macchine virtuali. Il servizio è fondamentale per la gestione dell'hypervisor.",
+  "category": "other",
+  "risk": "high",
+  "common_software": [
+   "VMware ESXi",
+   "VMware Server",
+   "VMware vCenter",
+   "vSphere Client"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "database-server",
+   "web-server"
+  ],
+  "notes": "Vulnerabilità come CVE-2021-21972 in vCenter e altre nel canale di gestione hanno permesso l'esecuzione di codice remoto. Un hypervisor accessibile dalla rete è un obiettivo di altissimo valore.",
+  "recommendations": [
+   "Isolare le interfacce di gestione di ESXi e vCenter su una rete dedicata.",
+   "Applicare tempestivamente le patch di VMware e disattivare SSH se non necessario.",
+   "Usare account nominativi con MFA per l'amministrazione."
+  ],
+  "references": []
+ },
+ {
+  "port": 953,
+  "protocol": "tcp",
+  "service": "rndc",
+  "name": "BIND remote name daemon control",
+  "description": "Rndc e lo strumento di controllo remoto del server DNS BIND, usato per ricaricare zone, leggere statistiche e gestire la cache. Il canale e autenticato con una chiave condivisa HMAC. La porta 953 e quella standard del controllo.",
+  "category": "name-resolution",
+  "risk": "high",
+  "common_software": [
+   "BIND (named)",
+   "rndc",
+   "Knot DNS (controllo analogo)"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "web-server"
+  ],
+  "notes": "Un accesso non autorizzato a rndc permette di svuotare la cache, cambiare configurazione e interrompere il servizio DNS. La chiave condivisa va protetta con permessi rigorosi.",
+  "recommendations": [
+   "Limitare controls è la porta 953 alla sola interfaccia locale o alla rete di gestione.",
+   "Usare chiavi HMAC robuste e ruotarle periodicamente.",
+   "Mantenere BIND aggiornato rispetto alle CVE pubblicate."
+  ],
+  "references": [
+   "RFC 2845"
+  ]
+ },
+ {
+  "port": 989,
+  "protocol": "tcp",
+  "service": "ftps-data",
+  "name": "FTP over TLS (data channel)",
+  "description": "La porta 989 ospita il canale dati di FTPS implicito, in cui i dati dei file viaggiano cifrati con TLS. Il canale di controllo usa la porta 990. Il modello implicito è ormai in declino rispetto a FTPS esplicito su porta 21.",
+  "category": "file-transfer",
+  "risk": "low",
+  "common_software": [
+   "vsftpd",
+   "ProFTPD",
+   "FileZilla Server",
+   "Pure-FTPd"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "nas"
+  ],
+  "notes": "Il canale cifrato e sicuro se il certificato e valido. Restano i rischi di configurazione dei certificati e di supporto a TLS legacy.",
+  "recommendations": [
+   "Usare TLS 1.2 o superiore con certificati validi.",
+   "Preferire SFTP su SSH quando possibile."
+  ],
+  "references": [
+   "RFC 4217"
+  ]
+ },
+ {
+  "port": 990,
+  "protocol": "tcp",
+  "service": "ftps",
+  "name": "FTP over TLS (implicit control)",
+  "description": "La porta 990 ospita il canale di controllo di FTPS implicito, in cui la sessione TLS e attiva fin dalla connessione. Il modello implicito non e più raccomandato dai documenti moderni, ma è ancora supportato da molti server e client.",
+  "category": "file-transfer",
+  "risk": "low",
+  "common_software": [
+   "vsftpd",
+   "ProFTPD",
+   "FileZilla Server",
+   "Pure-FTPd"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "nas"
+  ],
+  "notes": "Il rischio e limitato alla correttezza della configurazione TLS e alla gestione dei certificati. Il mancato controllo della catena può permettere attacchi di intercettazione.",
+  "recommendations": [
+   "Verificare i certificati e usare TLS 1.2 o superiore.",
+   "Dismettere FTPS implicito a favore di SFTP o FTPS esplicito."
+  ],
+  "references": [
+   "RFC 4217"
+  ]
+ },
+ {
+  "port": 992,
+  "protocol": "tcp",
+  "service": "telnets",
+  "name": "Telnet over TLS (telnets)",
+  "description": "La porta 992 ospita Telnet incapsulato in TLS, che protegge il traffico del terminale remoto con cifratura. È una variante meno nota di Telnet, usata in alcuni apparati e sistemi legacy. Resta un protocollo di terminale superato dove SSH è disponibile.",
+  "category": "remote-access",
+  "risk": "medium",
+  "common_software": [
+   "Telnet con TLS (legacy)",
+   "Apparati embedded"
+  ],
+  "typical_devices": [
+   "router",
+   "switch",
+   "iot",
+   "linux-server"
+  ],
+  "notes": "La cifratura migliora il quadro rispetto a Telnet in chiaro, ma il protocollo non offre la stessa maturità di SSH. Vanno verificati certificati e autenticazione.",
+  "recommendations": [
+   "Preferire SSH al posto di telnets.",
+   "Usare certificati validi e disabilitare suite TLS deboli."
+  ],
+  "references": [
+   "RFC 854"
+  ]
+ },
+ {
+  "port": 993,
+  "protocol": "tcp",
+  "service": "imaps",
+  "name": "IMAP over TLS (IMAPS)",
+  "description": "IMAPS e IMAP incapsulato in TLS sulla porta 993, con cifratura implicita fin dalla connessione. È la modalità raccomandata per l'accesso alla posta da client moderni, al posto del solo STARTTLS sulla 143.",
+  "category": "email",
+  "risk": "low",
+  "common_software": [
+   "Dovecot",
+   "Cyrus IMAP",
+   "Microsoft Exchange",
+   "Gmail (compatibile)"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server",
+   "smartphone",
+   "windows-pc"
+  ],
+  "notes": "La cifratura implicita elimina il rischio di downgrade. Restano importanti l'autenticazione robusta e la gestione dei certificati sul server.",
+  "recommendations": [
+   "Usare TLS 1.2 o superiore e certificati di CA riconosciuta.",
+   "Abilitare autenticazione a due fattori o OAuth sui client."
+  ],
+  "references": [
+   "RFC 9051",
+   "RFC 8314"
+  ]
+ },
+ {
+  "port": 994,
+  "protocol": "tcp",
+  "service": "ircs",
+  "name": "IRC over TLS (IRCS)",
+  "description": "IRCS è il protocollo IRC incapsulato in TLS sulla porta 994, usato per proteggere le conversazioni sui server che lo supportano. La porta 6697 e in pratica la alternativa più diffusa.",
+  "category": "messaging",
+  "risk": "low",
+  "common_software": [
+   "UnrealIRCd",
+   "InspIRCd",
+   "Ergo",
+   "Client IRC moderni"
+  ],
+  "typical_devices": [
+   "linux-server",
+   "windows-pc",
+   "smartphone"
+  ],
+  "notes": "La cifratura protegge il contenuto dei messaggi, ma non impedisce l'abuso del servizio per spam o per coordinare attacchi.",
+  "recommendations": [
+   "Usare certificati validi e disabilitare TLS legacy.",
+   "Applicare controlli di accesso e limiti di flood sul server."
+  ],
+  "references": [
+   "RFC 1459"
+  ]
+ },
+ {
+  "port": 995,
+  "protocol": "tcp",
+  "service": "pop3s",
+  "name": "POP3 over TLS (POP3S)",
+  "description": "POP3S e POP3 incapsulato in TLS sulla porta 995, con cifratura implicita fin dall'inizio della connessione. È la modalità raccomandata per scaricare la posta da client che usano POP3.",
+  "category": "email",
+  "risk": "low",
+  "common_software": [
+   "Dovecot",
+   "Courier",
+   "Microsoft Exchange",
+   "Gmail (compatibile)"
+  ],
+  "typical_devices": [
+   "mail-server",
+   "linux-server",
+   "smartphone",
+   "windows-pc"
+  ],
+  "notes": "La cifratura implicita evita l'invio delle credenziali in chiaro. Restano importanti la gestione dei certificati e la protezione contro attacchi a forza bruta.",
+  "recommendations": [
+   "Usare TLS 1.2 o superiore e certificati di CA riconosciuta.",
+   "Abilitare rate limiting e autenticazione forte."
+  ],
+  "references": [
+   "RFC 1939",
+   "RFC 8314"
+  ]
+ }
+]
